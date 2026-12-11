@@ -66,6 +66,7 @@ export default function Footer() {
             <a
               className={styles.link}
               href={RESUME_PATH}
+              data-resume-viewer
               target="_blank"
               rel="noreferrer noopener"
             >

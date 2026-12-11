@@ -86,6 +86,7 @@ export function ImageRevealHero() {
         <a
           className="hero__cta"
           href={RESUME_PATH}
+          data-resume-viewer
           target="_blank"
           rel="noreferrer noopener"
         >
@@ -114,6 +115,7 @@ export function ImageRevealHero() {
         ))}
         <a
           href={RESUME_PATH}
+          data-resume-viewer
           target="_blank"
           rel="noreferrer noopener"
           onClick={() => setMenuOpen(false)}

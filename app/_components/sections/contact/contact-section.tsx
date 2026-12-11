@@ -71,6 +71,9 @@ export function ContactSection() {
                     href={link.href}
                     target={external ? "_blank" : undefined}
                     rel={external ? "noreferrer noopener" : undefined}
+                    data-resume-viewer={
+                      link.href === RESUME_PATH ? true : undefined
+                    }
                   >
                     <span className={styles.socialIcon} aria-hidden="true">
                       <Icon />
