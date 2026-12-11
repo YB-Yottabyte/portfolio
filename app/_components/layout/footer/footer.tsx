@@ -51,10 +51,10 @@ export default function Footer() {
               <span>Sai Rithwik Kukunuri</span>
             </a>
             <p className={styles.tagline}>
-              Building systems that understand the visual world
+              Building AI agents, workflow automation, and full-stack software
             </p>
             <p className={styles.descriptor}>
-              Computer vision · AI · Full stack
+              AI agents · Automation · Full stack
             </p>
           </div>
 
@@ -78,6 +78,9 @@ export default function Footer() {
             <div className={styles.links}>
               <a className={styles.link} href="#about">
                 About
+              </a>
+              <a className={styles.link} href="#news">
+                News
               </a>
               <a className={styles.link} href="#education">
                 Education

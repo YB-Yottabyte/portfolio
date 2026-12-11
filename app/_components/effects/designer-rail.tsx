@@ -5,6 +5,7 @@ import styles from "./designer-rail.module.css";
 
 const SECTIONS = [
   { id: "about", label: "Profile" },
+  { id: "news", label: "News" },
   { id: "education", label: "Education" },
   { id: "skills", label: "Capabilities" },
   { id: "experience", label: "Experience" },

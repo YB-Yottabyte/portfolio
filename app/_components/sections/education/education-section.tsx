@@ -2,14 +2,19 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { InterfaceGrid } from "@/app/_components/effects/interface-grid";
 import { assetPath } from "@/app/_lib/asset-path";
+import { Certifications } from "./certifications";
 import styles from "./education-section.module.css";
 
-const FOCUS_AREAS = [
-  "Software Engineering",
-  "Machine Learning",
-  "Computer Vision",
-  "Data Systems",
-  "Full-Stack Development",
+/** Highlighted courses (strongest first). */
+const COURSEWORK: { name: string; graduate?: boolean }[] = [
+  { name: "Agentic AI", graduate: true },
+  { name: "Data Mining", graduate: true },
+  { name: "Data Processing", graduate: true },
+  { name: "Foundations of Machine Learning" },
+  { name: "Machine Learning for Data Science" },
+  { name: "Statistical Modeling & Inference" },
+  { name: "Data Structures & Algorithms" },
+  { name: "Probability & Statistics" },
 ];
 
 export function EducationSection() {
@@ -36,13 +41,19 @@ export function EducationSection() {
             <div className={styles.recordMain}>
               <div className={styles.recordTopline}>
                 <span>Arizona State University</span>
-                <span>Aug 2024 — Present</span>
+                <span>Aug 2024 — May 2028</span>
               </div>
 
               <div className={styles.degreeBlock}>
-                <p>Undergraduate · Honors</p>
+                <p>Barrett, The Honors College</p>
                 <h3>Bachelor of Science in Computer Science</h3>
-                <span>Minor in Data Science</span>
+                <span>Minor in Data Science · Aug 2024 – May 2027</span>
+              </div>
+
+              <div className={styles.nextDegree}>
+                <p>Next · Master&apos;s</p>
+                <h3>M.S. in Robotics and Autonomous Systems</h3>
+                <span>AI concentration · Expected May 2028</span>
               </div>
 
               <div className={styles.metrics} aria-label="Academic highlights">
@@ -51,20 +62,25 @@ export function EducationSection() {
                   <span>GPA</span>
                 </div>
                 <div>
-                  <strong>CS</strong>
-                  <span>Major</span>
+                  <strong>4×</strong>
+                  <span>Dean&apos;s List</span>
                 </div>
                 <div>
-                  <strong>DS</strong>
-                  <span>Minor</span>
+                  <strong>B.S. + M.S.</strong>
+                  <span>2027 · 2028</span>
                 </div>
               </div>
 
               <div className={styles.focus}>
-                <p>Academic focus</p>
+                <p>Coursework</p>
                 <ul>
-                  {FOCUS_AREAS.map((area) => (
-                    <li key={area}>{area}</li>
+                  {COURSEWORK.map((course) => (
+                    <li key={course.name} data-graduate={course.graduate || undefined}>
+                      {course.name}
+                      {course.graduate && (
+                        <span className={styles.gradTag}>Graduate</span>
+                      )}
+                    </li>
                   ))}
                 </ul>
               </div>
@@ -108,6 +124,8 @@ export function EducationSection() {
             </div>
           </article>
         </div>
+
+        <Certifications />
       </div>
     </section>
   );

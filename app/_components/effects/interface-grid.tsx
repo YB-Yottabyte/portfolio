@@ -3,6 +3,7 @@ import styles from "./interface-grid.module.css";
 type InterfaceGridProps = {
   variant:
     | "about"
+    | "news"
     | "education"
     | "skills"
     | "experience"
@@ -12,11 +13,12 @@ type InterfaceGridProps = {
 
 const FRAME_LABELS: Record<InterfaceGridProps["variant"], string> = {
   about: "01 / Profile",
-  education: "02 / Education",
-  skills: "03 / Capabilities",
-  experience: "04 / Experience",
-  projects: "05 / Selected work",
-  contact: "06 / Contact",
+  news: "02 / News",
+  education: "03 / Education",
+  skills: "04 / Capabilities",
+  experience: "05 / Experience",
+  projects: "06 / Selected work",
+  contact: "07 / Contact",
 };
 
 export function InterfaceGrid({ variant }: InterfaceGridProps) {

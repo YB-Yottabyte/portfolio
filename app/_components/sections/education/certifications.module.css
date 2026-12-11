@@ -1,0 +1,197 @@
+.block {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  margin-top: clamp(1rem, 2vw, 1.4rem);
+  padding: clamp(1.4rem, 3vw, 2.4rem);
+  gap: clamp(1.2rem, 2.4vw, 1.8rem);
+  border: 1px solid rgb(243 238 225 / 12%);
+  border-radius: clamp(1.25rem, 2.4vw, 2rem);
+  background: rgb(10 10 10 / 88%);
+  box-shadow: 0 2rem 5rem rgb(0 0 0 / 18%);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.head h3 {
+  color: var(--cream);
+  font-family: var(--font-grotesk), sans-serif;
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  font-weight: 420;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.head > span,
+.groupLabel {
+  color: rgb(243 238 225 / 55%);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.groupLabel {
+  margin-bottom: 0.75rem;
+  color: #ffc627;
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: clamp(1.2rem, 3vw, 2.5rem);
+}
+
+.groups > :only-child {
+  grid-column: 1 / -1;
+}
+
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: 0.6rem;
+  list-style: none;
+}
+
+.card {
+  --issuer-color: #76c7c0;
+
+  display: flex;
+  min-height: 4.2rem;
+  padding: 0.75rem 1rem 0.75rem 0.8rem;
+  align-items: center;
+  gap: 0.9rem;
+  border: 1px solid rgb(243 238 225 / 10%);
+  border-radius: 1rem;
+  background: rgb(243 238 225 / 2.5%);
+  color: var(--cream);
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+a.card:hover,
+a.card:focus-visible {
+  border-color: color-mix(in srgb, var(--issuer-color) 55%, transparent);
+  background: color-mix(in srgb, var(--issuer-color) 7%, transparent);
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.card[data-draft="true"] {
+  border-style: dashed;
+  border-color: rgb(230 184 106 / 45%);
+}
+
+.badge {
+  display: grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--issuer-color) 45%, transparent);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--issuer-color) 12%, rgb(8 8 8));
+  color: var(--issuer-color);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* Real badge / logo image (AWS badges, Snowflake). */
+.logo {
+  display: grid;
+  width: 3.4rem;
+  height: 3.4rem;
+  flex: 0 0 auto;
+  place-items: center;
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0.35rem 0.8rem rgb(0 0 0 / 35%));
+}
+
+.text {
+  display: grid;
+  min-width: 0;
+  gap: 0.2rem;
+}
+
+.text strong {
+  font-family: var(--font-grotesk), sans-serif;
+  font-size: clamp(0.92rem, 0.88rem + 0.15vw, 1.02rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.text > span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgb(243 238 225 / 55%);
+  font-family: var(--font-public), Arial, Helvetica, sans-serif;
+  font-size: 0.78rem;
+}
+
+.draft {
+  padding: 0.1rem 0.45rem;
+  border: 1px dashed rgb(230 184 106 / 55%);
+  border-radius: 999px;
+  color: #e6b86a;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.55rem;
+  font-style: normal;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.progress {
+  padding: 0.1rem 0.45rem;
+  border: 1px solid rgb(195 223 110 / 40%);
+  border-radius: 999px;
+  color: var(--accent);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.55rem;
+  font-style: normal;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.card[data-progress="true"] {
+  border-style: dashed;
+  opacity: 0.85;
+}
+
+.arrow {
+  width: 0.95rem;
+  height: 0.95rem;
+  margin-left: auto;
+  flex: 0 0 auto;
+  color: color-mix(in srgb, var(--issuer-color) 80%, white 10%);
+}
+
+@media (max-width: 58rem) {
+  .groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}

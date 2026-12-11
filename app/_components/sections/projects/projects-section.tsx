@@ -1,14 +1,15 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
+import { flushSync } from "react-dom";
 import Image from "next/image";
 import { InterfaceGrid } from "@/app/_components/effects/interface-grid";
-import { HiArrowRight, HiArrowUpRight, HiChevronDown } from "react-icons/hi2";
+import { HiArrowRight, HiArrowUpRight, HiXMark } from "react-icons/hi2";
 import { SiGithub } from "react-icons/si";
 import { assetPath } from "@/app/_lib/asset-path";
 import styles from "./projects-section.module.css";
 
-type Category = "Research" | "AI / ML" | "Full Stack" | "Data" | "Systems";
+type Category = "AI / ML" | "Full Stack" | "Data";
 
 type Project = {
   id: string;
@@ -19,65 +20,101 @@ type Project = {
   description: string;
   achievements: string[];
   technologies: string[];
+  /** Headline number shown in the expanded view. */
   metric: string;
   metricLabel: string;
   color: string;
-  featured: boolean;
+  /** Bento tile size: lg = big highlight, sm = small. */
+  size: "lg" | "sm";
   image?: string;
+  /** "wide" diagrams sit full-width above the details instead of beside them. */
+  imageLayout?: "side" | "wide";
   link?: string;
+  /** Optional live demo / site. */
+  liveLink?: string;
+  /** Key results shown on the tile when it has no screenshot. */
+  stats?: { value: string; label: string }[];
 };
 
 const GITHUB_PROFILE = "https://github.com/YB-Yottabyte";
 
 const PROJECTS: Project[] = [
   {
-    id: "stepwise",
+    id: "erp-ticket-agent",
     number: "01",
-    title: "stepwise",
-    date: "Interactive learning tool",
-    category: "Full Stack",
+    title: "ERP Ticket Agent",
+    date: "Team capstone · CSE 598 Agentic AI",
+    category: "AI / ML",
     description:
-      "An interactive DSA visualizer for learning algorithms and preparing for technical interviews.",
+      "An AI agent that finds why ERP orders and invoices are stuck and proves the root cause with verified database records, handing the ticket to a person when it can't.",
     achievements: [
-      "Engineered step-by-step animations for sorting, searching, recursion, trees, graphs, and dynamic programming.",
-      "Synced Python and C++ code views with highlighted execution steps to show runtime behavior.",
-      "Added a variable state panel, plain-English explanations, and playback controls for self-paced learning.",
+      "Built the agent loop, tool dispatcher, evidence verifier, and recovery logic from scratch in Python, without an agent framework, so every step stays visible, testable, and bounded.",
+      "Investigates adaptively with 8 allowlisted read-only tools, averaging 3.4 lookups per ticket versus 7.5 for a fixed checklist.",
+      "Re-checks every cited record against the database: 202/202 citations correct, 0 invented records, and 12/12 out-of-scope tickets escalated instead of guessed.",
+      "Diagnoses six root causes, from customer holds to silently failing sync jobs; rejects prompt-injection and fake-evidence attempts, with 57 passing tests.",
     ],
-    technologies: ["Astro", "TypeScript", "React", "Tailwind CSS", "D3.js", "Python", "C++"],
-    metric: "DSA",
-    metricLabel: "Interactive visualizer",
+    technologies: ["Python", "Agentic AI", "LLM Tool Calling", "SQLite", "Qwen", "Groq"],
+    metric: "202/202",
+    metricLabel: "Citations verified",
+    stats: [
+      { value: "202/202", label: "Citations verified" },
+      { value: "0", label: "Invented records" },
+      { value: "3.4 vs 7.5", label: "Lookups per ticket vs checklist" },
+      { value: "12/12", label: "Out-of-scope tickets escalated" },
+    ],
     color: "#c3df6e",
-    featured: true,
-    image: assetPath("projects/stepwise-preview.png"),
-    link: "https://github.com/YB-Yottabyte/stepwise",
+    size: "lg",
+    image: assetPath("projects/erp-ticket-agent-workflow.png"),
+    imageLayout: "wide",
+    link: "https://github.com/YB-Yottabyte/erp-ticket-agent-capstone",
   },
   {
-    id: "tally",
+    id: "medix",
     number: "02",
-    title: "Tally",
-    date: "Secure finance manager",
-    category: "Systems",
+    title: "Medix",
+    date: "Medical video question answering",
+    category: "AI / ML",
     description:
-      "A secure Java personal-finance manager for tracking expenses, managing budgets, and analyzing spending trends through a Swing desktop app and Spring Boot REST API.",
+      "A full-stack app that answers medical-procedure questions with cited, timestamped video clips, and abstains when the evidence is missing.",
     achievements: [
-      "Designed budget tracking, expense summaries, search, sorting, CSV import/export, and category-based analysis.",
-      "Built alerts, rolling averages, forecasts, and anomaly detection to surface spending patterns.",
-      "Added BCrypt desktop authentication, Keycloak OAuth2/OIDC for the API, Swagger/OpenAPI documentation, and JUnit 5 testing.",
+      "Built a Next.js/React chat frontend and a FastAPI backend that retrieve relevant MedVidQA videos, localize the answering segment, and cite it with timestamps.",
+      "Fine-tuned a reranker that raised right-video accuracy from 58.6% to 65.5%.",
+      "Set up GitHub Actions CI running lint, TypeScript type checks, unit tests, and a production build on every pull request.",
     ],
-    technologies: ["Java", "Swing", "Spring Boot", "Spring Security", "Hibernate", "Keycloak", "OAuth2", "JUnit 5"],
-    metric: "Secure",
-    metricLabel: "Finance manager",
+    technologies: ["Python", "FastAPI", "Next.js", "React", "TypeScript", "PostgreSQL", "Redis", "GitHub Actions"],
+    metric: "65.5%",
+    metricLabel: "Right-video accuracy (from 58.6%)",
+    color: "#76c7c0",
+    size: "sm",
+    link: "https://github.com/YB-Yottabyte/Medix",
+  },
+  {
+    id: "chip-market-insights",
+    number: "03",
+    title: "Chip Market Insights",
+    date: "Semiconductor analytics",
+    category: "Data",
+    description:
+      "An ETL pipeline and Power BI dashboard tracking global semiconductor sales, regional trends, and financials for onsemi, NVIDIA, AMD, Intel, Texas Instruments, and Micron.",
+    achievements: [
+      "Extracts SEC Company Facts and WSTS market data in Python, normalizes it into fiscal quarters, and derives missing Q4 values from annual totals.",
+      "Loads a SQL model of dimensions, facts, and reporting views, with data-quality checks that stop the pipeline before bad data is loaded.",
+      "Built Power BI dashboards for revenue growth, margins, R&D intensity, CAGR, and regional growth, including onsemi against the global market.",
+    ],
+    technologies: ["Python", "SQL", "Power BI", "ETL", "SEC EDGAR API", "Data Validation"],
+    metric: "6",
+    metricLabel: "Chipmakers compared",
     color: "#e6b86a",
-    featured: true,
-    image: assetPath("projects/tally-preview.png"),
-    link: "https://github.com/YB-Yottabyte/Tally",
+    size: "sm",
+    image: assetPath("projects/chip-market-insights.jpg"),
+    link: "https://github.com/YB-Yottabyte/chip-market-insights",
   },
   {
     id: "bourse",
-    number: "03",
+    number: "04",
     title: "Bourse",
     date: "AI stock research platform",
-    category: "AI / ML",
+    category: "Full Stack",
     description:
       "A full-stack AI stock-research platform for exploring U.S. stocks with live market data, company insights, news, charts, semantic search, and an AI finance assistant.",
     achievements: [
@@ -89,13 +126,13 @@ const PROJECTS: Project[] = [
     metric: "Live",
     metricLabel: "Market research",
     color: "#76c7c0",
-    featured: true,
-    image: assetPath("projects/market-dashboard.png"),
+    size: "sm",
+    image: assetPath("projects/market-dashboard.jpg"),
     link: "https://github.com/YB-Yottabyte/Bourse",
   },
   {
     id: "bmd-45-traffic-state-detection",
-    number: "04",
+    number: "05",
     title: "BMD-45 Traffic State Detection",
     date: "Computer vision project",
     category: "AI / ML",
@@ -109,54 +146,83 @@ const PROJECTS: Project[] = [
     technologies: ["Python", "YOLO26n", "OpenCV", "Streamlit", "Hugging Face", "Google Colab"],
     metric: "150",
     metricLabel: "Training images",
-    color: "#76c7c0",
-    featured: true,
-    image: assetPath("projects/BMD-45.png"),
-    link: "https://github.com/ZB-ZettaByte/bmd45-traffic-state-detection",
+    color: "#c3df6e",
+    size: "sm",
+    image: assetPath("projects/BMD-45.jpg"),
+    link: "https://github.com/YB-Yottabyte/bmd45-traffic-state-detection",
   },
   {
-    id: "github-ai-code-review-agent",
-    number: "05",
-    title: "GitHub AI Code Review Agent",
-    date: "Developer tool",
-    category: "Systems",
+    id: "tally",
+    number: "06",
+    title: "Tally",
+    date: "Personal finance manager",
+    category: "Full Stack",
     description:
-      "A code-review tool that helps developers analyze GitHub issues and pull requests, inspect related files, and create step-by-step fix plans with test cases.",
+      "A Spring Boot expense and budgeting app with Keycloak-secured REST APIs, exact-precision money handling, and spending analytics.",
     achievements: [
-      "Reads issue context and relevant code to suggest actionable implementation plans.",
-      "Reviews pull requests for bugs, missing tests, unclear logic, security risks, and code-quality concerns.",
-      "Surfaces risks before merge through GitHub-aware review workflows and CI/CD integration.",
+      "Built 7 REST endpoints secured by Keycloak OAuth2/OIDC (PKCE, 4 permission scopes), deriving data ownership from the JWT subject so users can never access each other's records.",
+      "Stored all money as exact-precision BigDecimal values and added category analytics, rolling averages, forecasting, and anomaly detection.",
+      "Covered user isolation, CSV import, and budget logic with 60 JUnit tests.",
     ],
-    technologies: ["Python", "FastAPI", "LangChain", "GitHub API", "Docker", "CI/CD"],
-    metric: "AI",
-    metricLabel: "Code review",
-    color: "#c3df6e",
-    featured: false,
+    technologies: ["Java", "Spring Boot", "Spring Security", "Hibernate", "Keycloak", "JUnit", "Docker"],
+    metric: "60",
+    metricLabel: "JUnit tests",
+    color: "#e6b86a",
+    size: "sm",
+    image: assetPath("projects/tally-preview.jpg"),
+    link: "https://github.com/YB-Yottabyte/Tally",
   },
 ];
 
-const FEATURED_PROJECTS = PROJECTS.filter((project) => project.featured);
-const ARCHIVE_PROJECTS = PROJECTS.filter((project) => !project.featured);
+const CATEGORIES: Filter[] = ["All", "AI / ML", "Full Stack", "Data"];
 type Filter = "All" | Category;
-const CATEGORIES: Filter[] = ["All", "AI / ML", "Full Stack", "Systems"];
+const TAG_LIMIT = { lg: 6, sm: 3 } as const;
+
+/** Runs a state change inside a view transition so tiles glide to their new size. */
+const withTransition = (update: () => void) => {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion || !document.startViewTransition) {
+    update();
+    return Promise.resolve();
+  }
+  return document.startViewTransition(() => flushSync(update)).finished;
+};
 
 export function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState<Filter>("All");
-  const [flippedFeaturedId, setFlippedFeaturedId] = useState<string | null>(null);
-  const [expandedId, setExpandedId] = useState<string | null>(
-    ARCHIVE_PROJECTS[0].id,
-  );
-  const visibleProjects = ARCHIVE_PROJECTS.filter(
+  const [openId, setOpenId] = useState<string | null>(null);
+  const visibleProjects = PROJECTS.filter(
     (project) => activeFilter === "All" || project.category === activeFilter,
   );
 
-  const selectFilter = (filter: Filter) => {
-    setActiveFilter(filter);
-    const firstProject = ARCHIVE_PROJECTS.find(
-      (project) => filter === "All" || project.category === filter,
-    );
-    setExpandedId(firstProject?.id ?? null);
+  const toggleProject = (id: string) => {
+    const next = openId === id ? null : id;
+    withTransition(() => setOpenId(next)).then(() => {
+      // Bring the opened project (or the grid, when closing) into view.
+      const target = document.getElementById(next ? `project-${next}` : "projects-grid");
+      const rect = target?.getBoundingClientRect();
+      if (target && rect && (rect.top < 0 || rect.top > window.innerHeight * 0.6)) {
+        target.scrollIntoView({ block: "start" });
+      }
+    });
   };
+
+  const selectFilter = (filter: Filter) => {
+    withTransition(() => {
+      setActiveFilter(filter);
+      setOpenId(null);
+    });
+  };
+
+  // Escape closes the open project.
+  useEffect(() => {
+    if (!openId) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") toggleProject(openId);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
 
   return (
     <section
@@ -178,71 +244,157 @@ export function ProjectsSection() {
 
           <div className={styles.headerAside}>
             <p>
-              Research, intelligent systems, full-stack products, and data
-              studies—organized around measurable outcomes and practical use.
+              AI agents, research systems, data pipelines, and full-stack
+              products, built around measurable outcomes and practical use.
             </p>
           </div>
         </header>
 
-        <div className={styles.featuredHeading}>
-          <p>Featured projects</p>
+        <div className={styles.toolbar}>
+          <p>Selected work</p>
+          <div className={styles.filters} aria-label="Filter projects">
+            {CATEGORIES.map((category) => (
+              <button
+                key={category}
+                type="button"
+                aria-pressed={activeFilter === category}
+                onClick={() => selectFilter(category)}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className={styles.featuredGrid}>
-          {FEATURED_PROJECTS.map((project, index) => {
-            const flipped = flippedFeaturedId === project.id;
-
+        <div
+          id="projects-grid"
+          className={styles.bento}
+          data-filtered={activeFilter === "All" ? "false" : "true"}
+          data-open={openId ? "true" : "false"}
+        >
+          {visibleProjects.map((project) => {
+            const expanded = openId === project.id;
+            const compact = openId !== null && !expanded;
+            const detailsId = `project-${project.id}-details`;
             return (
               <article
                 key={project.id}
-                className={styles.featuredCard}
-                data-flipped={flipped ? "true" : "false"}
-                style={{ "--project-color": project.color } as CSSProperties}
+                id={`project-${project.id}`}
+                className={styles.tile}
+                data-size={project.size}
+                data-media={
+                  project.image ? (project.imageLayout === "wide" ? "wide" : "true") : "false"
+                }
+                data-state={expanded ? "expanded" : compact ? "compact" : "idle"}
+                style={
+                  {
+                    "--project-color": project.color,
+                    viewTransitionName: `project-${project.id}`,
+                  } as CSSProperties
+                }
               >
-                <div className={styles.featuredInner}>
-                  <div className={`${styles.featuredFace} ${styles.featuredFront}`}>
-                    {project.image && (
-                      <div className={styles.featuredMedia} aria-hidden="true">
-                        <Image
-                          src={project.image}
-                          alt=""
-                          fill
-                          sizes="(max-width: 48rem) 100vw, 50vw"
-                        />
+                {/* Tiles with a results panel show it until opened; the image shows when open. */}
+                {project.image && !compact && (expanded || !project.stats) && (
+                  <div className={styles.media} aria-hidden="true">
+                    <Image
+                      src={project.image}
+                      alt=""
+                      fill
+                      sizes="(max-width: 48rem) 100vw, 66vw"
+                    />
+                  </div>
+                )}
+
+                {project.stats && !compact && !expanded && (
+                  <dl className={styles.stats}>
+                    {project.stats.map((stat) => (
+                      <div key={stat.label}>
+                        <dt>{stat.label}</dt>
+                        <dd>{stat.value}</dd>
                       </div>
-                    )}
-                    <div className={styles.featuredTopline}>
-                      <span>{project.number}</span>
-                      <span>{project.category}</span>
-                      <span>{project.date}</span>
-                    </div>
+                    ))}
+                  </dl>
+                )}
 
-                    <div className={styles.featuredBody}>
-                      <div>
-                        <p>{project.metricLabel}</p>
-                        <strong className={styles.metric}>{project.metric}</strong>
+                <div className={styles.tileBody}>
+                  <div className={styles.topline}>
+                    <span>{project.number}</span>
+                    <span>{project.category}</span>
+                    {!compact && <span>{project.date}</span>}
+                  </div>
+
+                  <h3>{project.title}</h3>
+
+                  {!compact && (
+                    <p className={styles.description}>{project.description}</p>
+                  )}
+
+                  {!compact && !expanded && (
+                    <div className={styles.tags}>
+                      {project.technologies
+                        .slice(0, TAG_LIMIT[project.size])
+                        .map((technology) => (
+                          <span key={technology}>{technology}</span>
+                        ))}
+                    </div>
+                  )}
+
+                  {expanded && (
+                    <div id={detailsId} className={styles.details}>
+                      {/\d/.test(project.metric) && (
+                        <div className={styles.metric}>
+                          <strong>{project.metric}</strong>
+                          <span>{project.metricLabel}</span>
+                        </div>
+                      )}
+                      <ul className={styles.achievements}>
+                        {project.achievements.map((achievement) => (
+                          <li key={achievement}>{achievement}</li>
+                        ))}
+                      </ul>
+                      <div className={styles.stack}>
+                        <p className={styles.stackLabel}>Tech stack</p>
+                        <div className={styles.tags}>
+                          {project.technologies.map((technology) => (
+                            <span key={technology}>{technology}</span>
+                          ))}
+                        </div>
                       </div>
-                      <span className={styles.featuredGlyph} aria-hidden="true">
-                        <i />
-                        <i />
-                      </span>
                     </div>
+                  )}
 
-                    <div className={styles.featuredCopy}>
-                      <h3>{project.title}</h3>
-                      <p>{project.description}</p>
-                    </div>
-
-                    <div className={styles.featuredFooter}>
-                      <button
-                        type="button"
-                        className={styles.flipButton}
-                        aria-pressed={flipped}
-                        onClick={() => setFlippedFeaturedId(project.id)}
-                      >
-                        Project details
-                        <HiArrowRight aria-hidden="true" />
-                      </button>
+                  <div className={styles.tileFooter}>
+                    <button
+                      type="button"
+                      className={styles.detailsButton}
+                      aria-expanded={expanded}
+                      aria-controls={expanded ? detailsId : undefined}
+                      onClick={() => toggleProject(project.id)}
+                    >
+                      {expanded ? (
+                        <>
+                          Close details
+                          <HiXMark aria-hidden="true" />
+                        </>
+                      ) : (
+                        <>
+                          {compact ? "View" : "Project details"}
+                          <HiArrowRight aria-hidden="true" />
+                        </>
+                      )}
+                    </button>
+                    <div className={styles.links}>
+                      {expanded && project.liveLink && (
+                        <a
+                          className={styles.detailsButton}
+                          href={project.liveLink}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                        >
+                          Live site
+                          <HiArrowUpRight aria-hidden="true" />
+                        </a>
+                      )}
                       <a
                         className={styles.githubButton}
                         href={project.link ?? GITHUB_PROFILE}
@@ -254,142 +406,10 @@ export function ProjectsSection() {
                       </a>
                     </div>
                   </div>
-
-                  <div className={`${styles.featuredFace} ${styles.featuredBack}`}>
-                    <div className={styles.backTopline}>
-                      <span>{project.number} · Project details</span>
-                      <button
-                        type="button"
-                        className={styles.flipButton}
-                        aria-label={"Show overview for " + project.title}
-                        onClick={() => setFlippedFeaturedId(null)}
-                      >
-                        Overview
-                        <HiArrowRight aria-hidden="true" />
-                      </button>
-                    </div>
-
-                    <div className={styles.backCopy}>
-                      <h3>{project.title}</h3>
-                      <ul>
-                        {project.achievements.map((achievement) => (
-                          <li key={achievement}>{achievement}</li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className={styles.backFooter}>
-                      <p>Tech stack</p>
-                      <div className={styles.tags}>
-                        {project.technologies.map((technology) => (
-                          <span key={technology}>{technology}</span>
-                        ))}
-                      </div>
-                      <a
-                        href={project.link ?? GITHUB_PROFILE}
-                        target="_blank"
-                        rel="noreferrer noopener"
-                      >
-                        Explore GitHub
-                        <HiArrowUpRight aria-hidden="true" />
-                      </a>
-                    </div>
-                  </div>
                 </div>
-
-                <span className={styles.cardIndex} aria-hidden="true">
-                  0{index + 1}
-                </span>
               </article>
             );
           })}
-        </div>
-
-        <div className={styles.archive}>
-          <div className={styles.archiveHeader}>
-            <div>
-              <p>More projects</p>
-              <span>Open a row for details</span>
-            </div>
-
-            <div className={styles.filters} aria-label="Filter projects">
-              {CATEGORIES.map((category) => (
-                <button
-                  key={category}
-                  type="button"
-                  aria-pressed={activeFilter === category}
-                  onClick={() => selectFilter(category)}
-                >
-                  {category}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className={styles.archiveList}>
-            {visibleProjects.map((project) => {
-              const expanded = project.id === expandedId;
-
-              return (
-                <article
-                  key={project.id}
-                  className={styles.archiveProject}
-                  data-expanded={expanded ? "true" : "false"}
-                  style={{ "--project-color": project.color } as CSSProperties}
-                >
-                  <button
-                    type="button"
-                    className={styles.archiveTrigger}
-                    aria-expanded={expanded}
-                    aria-controls={"project-detail-" + project.id}
-                    onClick={() => setExpandedId(expanded ? null : project.id)}
-                  >
-                    <span className={styles.archiveNumber}>{project.number}</span>
-                    <span className={styles.archiveTitle}>
-                      <small>{project.category}</small>
-                      <strong>{project.title}</strong>
-                    </span>
-                    <span className={styles.archiveDate}>{project.date}</span>
-                    <span className={styles.archiveMetric}>
-                      <strong>{project.metric}</strong>
-                      <small>{project.metricLabel}</small>
-                    </span>
-                    <HiChevronDown aria-hidden="true" />
-                  </button>
-
-                  <div
-                    id={"project-detail-" + project.id}
-                    className={styles.archiveDetail}
-                  >
-                    <div className={styles.archiveDetailInner}>
-                      <p>{project.description}</p>
-
-                      <ul>
-                        {project.achievements.map((achievement) => (
-                          <li key={achievement}>{achievement}</li>
-                        ))}
-                      </ul>
-
-                      <div className={styles.archiveTech}>
-                        {project.technologies.map((technology) => (
-                          <span key={technology}>{technology}</span>
-                        ))}
-                      </div>
-
-                      <a
-                        href={project.link ?? GITHUB_PROFILE}
-                        target="_blank"
-                        rel="noreferrer noopener"
-                      >
-                        Explore GitHub
-                        <HiArrowUpRight aria-hidden="true" />
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
         </div>
       </div>
     </section>

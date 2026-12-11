@@ -13,12 +13,12 @@ const PHOTO_FRAME = {
 } as const;
 
 const INTERESTS = [
+  "AI Agents",
+  "Workflow Automation",
   "Machine Learning",
-  "Computer Vision",
-  "Scientific Computing",
   "Full-Stack Development",
-  "Software Engineering",
-  "Research",
+  "Data Engineering",
+  "Cloud (AWS)",
 ] as const;
 
 export function AboutSection() {
@@ -56,32 +56,35 @@ export function AboutSection() {
 
             <div className={styles.biography}>
               <p>
-                I&apos;m <strong>Sai Rithwik Kukunuri</strong>, a rising senior
-                at Arizona State University, majoring in{" "}
-                <strong>Computer Science</strong> with a minor in{" "}
-                <strong>Data Science</strong>, Honors (4.00 GPA). My background
-                spans machine learning, computer vision, scientific computing,
-                and full-stack development.
+                I&apos;m <strong>Sai Rithwik Kukunuri</strong>, a{" "}
+                <strong>Computer Science</strong>{" "}student at Arizona State
+                University&apos;s Barrett, The Honors College, with a minor in{" "}
+                <strong>Data Science</strong>{" "}and a 4.00 GPA. I&apos;m
+                continuing into an{" "}
+                <strong>M.S. in Robotics and Autonomous Systems</strong>{" "}(AI
+                concentration), expected May 2028.
               </p>
 
               <p>
-                I&apos;ve built full-stack and cloud-native applications,
-                supported Java/JavaFX projects as a Software Engineering TA,
-                and contributed to data science and network security research.
-                My work includes developing web platforms, improving software
-                workflows, working with data, and helping teams build reliable
-                applications. I&apos;m interested in creating practical software
-                systems that are useful, scalable, and easy to understand.
+                I&apos;m an incoming <strong>Digital Transformation intern at
+                onsemi (ON Semiconductor)</strong>, in the Finance IT organization. Right now, as a Research Success Software
+                Developer, I&apos;m working on Research 360, a project that helps
+                the College of Health Solutions find funding opportunities and
+                collaborate with other professors across ASU. I&apos;m also building
+                AI workflow automation for Winterton Brothers in an
+                industry-sponsored capstone. Before that, I was a Software Engineering TA and an
+                undergraduate researcher at the Biodesign Institute.
               </p>
 
               <p>
-                I&apos;m interested in <strong>Software Development</strong>,{" "}
-                <strong>AI/ML Systems</strong>, <strong>Computer Vision</strong>,{" "}
-                <strong>Scientific Computing</strong>,{" "}
-                <strong>Data Science</strong>, <strong>Cloud Engineering</strong>,
-                and <strong>Research</strong>. I focus on building scalable,
-                practical tools that connect software, data, and real-world
-                problem solving.
+                I&apos;m interested in <strong>AI Agents</strong>,{" "}
+                <strong>Workflow Automation</strong>,{" "}
+                <strong>Machine Learning</strong>,{" "}
+                <strong>Full-Stack Development</strong>,{" "}
+                <strong>Data Engineering</strong>, and{" "}
+                <strong>Cloud</strong>. I like building reliable, well-tested
+                systems that turn messy real-world data and workflows into
+                something people can trust.
               </p>
             </div>
           </div>
@@ -101,11 +104,11 @@ export function AboutSection() {
                 <span className={styles.imageFrame}>
                   <Image
                     src={assetPath(
-                      "Sai%20Rithwik%20Kukunuri%20Photo.png",
+                      "images/portrait.jpg",
                     )}
                     alt="Portrait of Sai Rithwik Kukunuri"
-                    width={1122}
-                    height={1402}
+                    width={720}
+                    height={900}
                     sizes="(max-width: 48rem) 78vw, 34vw"
                   />
                 </span>

@@ -130,8 +130,11 @@
 }
 
 .biography strong {
-  color: rgb(243 238 225 / 88%);
+  color: var(--cream);
+  font-family: var(--font-grotesk), sans-serif;
+  font-size: 1.06em;
   font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 .photoColumn {

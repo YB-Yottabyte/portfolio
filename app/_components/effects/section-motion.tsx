@@ -4,6 +4,7 @@ import { useEffect } from "react";
 
 const SECTION_IDS = [
   "about",
+  "news",
   "education",
   "experience",
   "projects",
