@@ -274,7 +274,7 @@ const ALL_EXPERIENCES: Experience[] = [
     startDate: "Jun 2023",
     endDate: "Jul 2023",
     duration: "2 mos",
-    location: "United States · Remote",
+    location: "Remote",
     summary:
       "Supported project planning and cybersecurity work by coordinating milestones, managing risks, and developing a virtual machine with advanced security tools.",
     impact: [
