@@ -123,6 +123,12 @@ a.card:focus-visible {
   filter: drop-shadow(0 0.35rem 0.8rem rgb(0 0 0 / 35%));
 }
 
+.logo[data-tile="true"] img {
+  width: 82%;
+  height: 82%;
+  border-radius: 0.7rem;
+}
+
 .text {
   display: grid;
   min-width: 0;

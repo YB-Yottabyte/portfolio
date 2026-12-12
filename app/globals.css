@@ -361,6 +361,7 @@ button {
   font-weight: 500;
   letter-spacing: 0.01em;
   text-decoration: none;
+  white-space: nowrap;
   transition:
     color 0.2s ease,
     background-color 0.22s ease,
@@ -451,6 +452,20 @@ button {
 
 .hero__cta:hover {
   background: rgb(34 48 40 / 78%);
+}
+
+/* Tablets and small laptops: tighten the menu so every link stays on one line. */
+@media (min-width: 48.001rem) and (max-width: 60rem) {
+  .hero__nav,
+  .hero__topbar[data-docked="true"] .hero__nav {
+    gap: 0.35rem;
+    padding-inline: 0.7rem;
+  }
+
+  .hero__nav a {
+    padding-inline: 0.42rem;
+    font-size: 0.8125rem;
+  }
 }
 
 /* Phones: once the page scrolls, back the floating logo + menu button with a

@@ -17,6 +17,8 @@ type Credential = {
   inProgress?: boolean;
   /** Badge or logo image (public/images/credentials/). Falls back to the issuer code. */
   logo?: string;
+  /** Logo has its own solid background: show it as a rounded tile. */
+  logoTile?: boolean;
   /** Verification link (Credly public badge URL, Udemy certificate URL, ...). */
   url?: string;
   /** Shown only while running locally (`pnpm dev`), never on the live site. */
@@ -63,6 +65,8 @@ const COURSES: Credential[] = [
     name: "SANS Foundations – Core Knowledge & Practical Skills",
     issuer: "SANS Institute",
     date: "Jun 2024",
+    logo: assetPath("images/credentials/sans.png"),
+    logoTile: true,
   },
   {
     name: "Snowflake – The Complete Masterclass",
@@ -78,7 +82,7 @@ function CredentialCard({ item }: { item: Credential }) {
   const content = (
     <>
       {item.logo ? (
-        <span className={styles.logo} aria-hidden="true">
+        <span className={styles.logo} data-tile={item.logoTile ? "true" : undefined} aria-hidden="true">
           <Image src={item.logo} alt="" width={120} height={120} />
         </span>
       ) : (
