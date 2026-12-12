@@ -13,6 +13,10 @@ const siteUrl = isGitHubPages
     ? `https://${vercelHost}/`
     : "http://localhost:3000/";
 
+// The one address search engines should list. The GitHub Pages copy points
+// here too, so Google treats it as a duplicate instead of a competitor.
+const canonicalUrl = "https://sairithwik-kukunuri.vercel.app/";
+
 const nextConfig: NextConfig = {
   devIndicators: false,
   // Produces a static `out` directory (served as-is by GitHub Pages and Vercel).
@@ -23,6 +27,7 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath,
     NEXT_PUBLIC_SITE_URL: siteUrl,
+    NEXT_PUBLIC_CANONICAL_URL: canonicalUrl,
     NEXT_PUBLIC_DEPLOY_TARGET: isGitHubPages ? "github-pages" : "vercel",
   },
   images: {
