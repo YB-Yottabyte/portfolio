@@ -48,6 +48,8 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: CANONICAL_URL },
   robots: { index: true, follow: true },
+  // Google Search Console ownership check.
+  verification: { google: "Hqsn32Ir2o4OYnRU4KwJHGjgGbXk7RkPx1qboov9pgA" },
   openGraph: {
     type: "profile",
     firstName: "Sai Rithwik",
