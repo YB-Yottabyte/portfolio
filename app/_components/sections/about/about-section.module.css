@@ -129,12 +129,11 @@
   line-height: 1.72;
 }
 
+/* Highlights stay in the paragraph's own font and size, so lines read evenly;
+   only weight and colour set them apart. */
 .biography strong {
   color: var(--cream);
-  font-family: var(--font-grotesk), sans-serif;
-  font-size: 1.06em;
   font-weight: 600;
-  letter-spacing: -0.015em;
 }
 
 .photoColumn {
@@ -279,8 +278,10 @@
 }
 
 .interests li i {
+  display: inline-grid;
+  place-items: center;
   color: rgb(243 238 225 / 50%);
-  font-size: 0.8rem;
+  font-size: 0.95rem;
   font-style: normal;
   transition: color 0.2s ease, transform 0.2s ease;
 }

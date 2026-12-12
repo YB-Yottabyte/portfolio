@@ -1,17 +1,32 @@
 import type { NextConfig } from "next";
 
-const isProduction = process.env.NODE_ENV === "production";
-const basePath = isProduction ? "/portfolio" : "";
+// The site deploys to Vercel (served from the domain root) and, during the
+// move, still to GitHub Pages, which serves it under /portfolio. The Pages
+// workflow sets GITHUB_PAGES=true.
+const isGitHubPages = process.env.GITHUB_PAGES === "true";
+const basePath = isGitHubPages ? "/portfolio" : "";
+
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const siteUrl = isGitHubPages
+  ? "https://yb-yottabyte.github.io/portfolio/"
+  : vercelHost
+    ? `https://${vercelHost}/`
+    : "http://localhost:3000/";
 
 const nextConfig: NextConfig = {
   devIndicators: false,
-  // Produces a static `out` directory for GitHub Pages.
+  // Produces a static `out` directory (served as-is by GitHub Pages and Vercel).
   output: "export",
   trailingSlash: true,
   basePath,
-  assetPrefix: isProduction ? "/portfolio/" : undefined,
+  assetPrefix: isGitHubPages ? "/portfolio/" : undefined,
+  env: {
+    NEXT_PUBLIC_BASE_PATH: basePath,
+    NEXT_PUBLIC_SITE_URL: siteUrl,
+    NEXT_PUBLIC_DEPLOY_TARGET: isGitHubPages ? "github-pages" : "vercel",
+  },
   images: {
-    // GitHub Pages cannot run Next.js' server-side image optimizer.
+    // Static export cannot run Next.js' server-side image optimizer.
     unoptimized: true,
   },
 };

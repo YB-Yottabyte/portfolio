@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import type { CSSProperties } from "react";
+import { HiArrowUpRight } from "react-icons/hi2";
 import { InterfaceGrid } from "@/app/_components/effects/interface-grid";
 import { assetPath } from "@/app/_lib/asset-path";
 import styles from "./about-section.module.css";
@@ -130,7 +131,9 @@ export function AboutSection() {
               <li key={interest}>
                 <span>{String(index + 1).padStart(2, "0")}</span>
                 <strong>{interest}</strong>
-                <i aria-hidden="true">↗</i>
+                <i aria-hidden="true">
+                  <HiArrowUpRight />
+                </i>
               </li>
             ))}
           </ol>

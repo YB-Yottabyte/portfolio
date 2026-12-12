@@ -4,7 +4,7 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { flushSync } from "react-dom";
 import Image from "next/image";
 import { InterfaceGrid } from "@/app/_components/effects/interface-grid";
-import { HiArrowRight, HiArrowUpRight, HiXMark } from "react-icons/hi2";
+import { HiArrowUpRight, HiXMark } from "react-icons/hi2";
 import { SiGithub } from "react-icons/si";
 import { assetPath } from "@/app/_lib/asset-path";
 import styles from "./projects-section.module.css";
@@ -27,8 +27,9 @@ type Project = {
   /** Bento tile size: lg = big highlight, sm = small. */
   size: "lg" | "sm";
   image?: string;
-  /** "wide" diagrams sit full-width above the details instead of beside them. */
-  imageLayout?: "side" | "wide";
+  /** "wide" diagrams sit full-width above the details; "poster" shows a tall
+      poster whole, beside the details. */
+  imageLayout?: "side" | "wide" | "poster";
   link?: string;
   /** Optional live demo / site. */
   liveLink?: string;
@@ -64,8 +65,8 @@ const PROJECTS: Project[] = [
     ],
     color: "#c3df6e",
     size: "lg",
-    image: assetPath("projects/erp-ticket-agent-workflow.png"),
-    imageLayout: "wide",
+    image: assetPath("projects/erp-ticket-agent-poster.jpg"),
+    imageLayout: "poster",
     link: "https://github.com/YB-Yottabyte/erp-ticket-agent-capstone",
   },
   {
@@ -86,6 +87,8 @@ const PROJECTS: Project[] = [
     metricLabel: "Right-video accuracy (from 58.6%)",
     color: "#76c7c0",
     size: "sm",
+    image: assetPath("projects/medix-mascot.jpg"),
+    imageLayout: "wide",
     link: "https://github.com/YB-Yottabyte/Medix",
   },
   {
@@ -283,7 +286,11 @@ export function ProjectsSection() {
                 className={styles.tile}
                 data-size={project.size}
                 data-media={
-                  project.image ? (project.imageLayout === "wide" ? "wide" : "true") : "false"
+                  project.image
+                    ? project.imageLayout === "wide" || project.imageLayout === "poster"
+                      ? project.imageLayout
+                      : "true"
+                    : "false"
                 }
                 data-state={expanded ? "expanded" : compact ? "compact" : "idle"}
                 style={
@@ -295,14 +302,34 @@ export function ProjectsSection() {
               >
                 {/* Tiles with a results panel show it until opened; the image shows when open. */}
                 {project.image && !compact && (expanded || !project.stats) && (
-                  <div className={styles.media} aria-hidden="true">
-                    <Image
-                      src={project.image}
-                      alt=""
-                      fill
-                      sizes="(max-width: 48rem) 100vw, 66vw"
-                    />
-                  </div>
+                  expanded ? (
+                    <a
+                      className={styles.media}
+                      href={project.image}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Open the ${project.title} image full size`}
+                    >
+                      <Image
+                        src={project.image}
+                        alt=""
+                        fill
+                        sizes="(max-width: 48rem) 100vw, 66vw"
+                      />
+                      <span className={styles.mediaHint} aria-hidden="true">
+                        View full size ↗
+                      </span>
+                    </a>
+                  ) : (
+                    <div className={styles.media} aria-hidden="true">
+                      <Image
+                        src={project.image}
+                        alt=""
+                        fill
+                        sizes="(max-width: 48rem) 100vw, 66vw"
+                      />
+                    </div>
+                  )
                 )}
 
                 {project.stats && !compact && !expanded && (
@@ -323,7 +350,21 @@ export function ProjectsSection() {
                     {!compact && <span>{project.date}</span>}
                   </div>
 
-                  <h3>{project.title}</h3>
+                  <h3>
+                    {expanded ? (
+                      project.title
+                    ) : (
+                      // Stretched over the whole card: clicking anywhere opens it.
+                      <button
+                        type="button"
+                        className={styles.tileOpen}
+                        aria-expanded={false}
+                        onClick={() => toggleProject(project.id)}
+                      >
+                        {project.title}
+                      </button>
+                    )}
+                  </h3>
 
                   {!compact && (
                     <p className={styles.description}>{project.description}</p>
@@ -364,25 +405,18 @@ export function ProjectsSection() {
                   )}
 
                   <div className={styles.tileFooter}>
-                    <button
-                      type="button"
-                      className={styles.detailsButton}
-                      aria-expanded={expanded}
-                      aria-controls={expanded ? detailsId : undefined}
-                      onClick={() => toggleProject(project.id)}
-                    >
-                      {expanded ? (
-                        <>
-                          Close details
-                          <HiXMark aria-hidden="true" />
-                        </>
-                      ) : (
-                        <>
-                          {compact ? "View" : "Project details"}
-                          <HiArrowRight aria-hidden="true" />
-                        </>
-                      )}
-                    </button>
+                    {expanded && (
+                      <button
+                        type="button"
+                        className={styles.detailsButton}
+                        aria-expanded={true}
+                        aria-controls={detailsId}
+                        onClick={() => toggleProject(project.id)}
+                      >
+                        Close details
+                        <HiXMark aria-hidden="true" />
+                      </button>
+                    )}
                     <div className={styles.links}>
                       {expanded && project.liveLink && (
                         <a

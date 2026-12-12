@@ -51,6 +51,9 @@ jobs:
 
       - name: Build static site
         run: pnpm build
+        env:
+          # Serve under /portfolio, as GitHub Pages expects.
+          GITHUB_PAGES: "true"
 
       - name: Disable Jekyll processing
         if: github.event_name != 'pull_request'

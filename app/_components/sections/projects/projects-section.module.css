@@ -467,12 +467,95 @@
   position: sticky;
   top: 6rem;
   min-height: 0;
-  aspect-ratio: 4 / 3;
   margin: 0.7rem 0 0.7rem 0.7rem;
 }
 
+/* Open project: show the whole screenshot, uncropped and unfaded. */
+.tile[data-state="expanded"] .media {
+  aspect-ratio: 16 / 9;
+}
+
+.tile[data-state="expanded"] .media::after {
+  display: none;
+}
+
 .tile[data-state="expanded"] .media img {
-  opacity: 0.92;
+  object-fit: contain;
+  object-position: center;
+  opacity: 1;
+  transform: none;
+}
+
+/* Open images are links to the full-size file: a soft frame, a lift on hover
+   and a small "View full size" hint. */
+.tile[data-state="expanded"] .media {
+  border-color: rgb(243 238 225 / 12%);
+  box-shadow:
+    0 1.2rem 2.8rem rgb(0 0 0 / 38%),
+    0 0 0 1px rgb(0 0 0 / 30%);
+  cursor: zoom-in;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tile[data-state="expanded"] .media:hover,
+.tile[data-state="expanded"] .media:focus-visible {
+  border-color: color-mix(in srgb, var(--project-color) 55%, transparent);
+  box-shadow:
+    0 1.6rem 3.4rem rgb(0 0 0 / 45%),
+    0 0 2rem color-mix(in srgb, var(--project-color) 14%, transparent);
+  transform: translateY(-2px);
+}
+
+.mediaHint {
+  position: absolute;
+  z-index: 1;
+  right: 0.7rem;
+  bottom: 0.7rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid rgb(243 238 225 / 14%);
+  border-radius: 999px;
+  background: rgb(10 12 11 / 78%);
+  color: var(--cream);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transform: translateY(4px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.tile[data-state="expanded"] .media:hover .mediaHint,
+.tile[data-state="expanded"] .media:focus-visible .mediaHint {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  .mediaHint {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Poster: the whole tall poster beside the details, on a white card. */
+.bento[data-open="true"] .tile[data-state="expanded"][data-media="poster"] {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+}
+
+.tile[data-state="expanded"][data-media="poster"] .media {
+  position: relative;
+  top: auto;
+  aspect-ratio: 2 / 3;
+  background: #fff;
 }
 
 /* Wide diagrams: full width above the details, shown whole on a light card. */
@@ -522,22 +605,22 @@
   gap: 1rem 2.5rem;
 }
 
-.tile[data-state="expanded"]:not([data-media="true"]) .details {
+.tile[data-state="expanded"]:not([data-media="true"]):not([data-media="poster"]) .details {
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
 }
 
-.tile[data-state="expanded"]:not([data-media="true"]) .metric {
+.tile[data-state="expanded"]:not([data-media="true"]):not([data-media="poster"]) .metric {
   grid-column: 2;
   grid-row: 1;
   align-self: start;
 }
 
-.tile[data-state="expanded"]:not([data-media="true"]) .achievements {
+.tile[data-state="expanded"]:not([data-media="true"]):not([data-media="poster"]) .achievements {
   grid-column: 1;
   grid-row: 1 / span 2;
 }
 
-.tile[data-state="expanded"]:not([data-media="true"]) .stack {
+.tile[data-state="expanded"]:not([data-media="true"]):not([data-media="poster"]) .stack {
   grid-column: 2;
   grid-row: 2;
 }
@@ -607,7 +690,38 @@
   font-size: 0.6rem;
 }
 
+/* Closed cards: the title button covers the whole card, so a click anywhere
+   opens the project. Links inside the card sit above it. */
+.tileOpen {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tileOpen::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+}
+
+.tileOpen:focus-visible {
+  outline: none;
+}
+
+.tile:has(.tileOpen:focus-visible) {
+  outline: 2px solid var(--project-color);
+  outline-offset: 3px;
+}
+
 .links {
+  margin-left: auto;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -690,11 +804,22 @@
     grid-column: 1 / -1;
   }
 
-  .bento[data-open="true"] .tile[data-state="expanded"][data-media="true"] {
+  .bento[data-open="true"] .tile[data-state="expanded"][data-media="true"],
+  .bento[data-open="true"] .tile[data-state="expanded"][data-media="poster"] {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .tile[data-state="expanded"][data-media="poster"] .media {
+    aspect-ratio: 2 / 3;
+    width: min(100% - 1.4rem, 34rem);
+    justify-self: center;
+  }
+
+  /* One column: the screenshot sits above the text, so it must not stick
+     while scrolling or it slides over the title and details. */
   .tile[data-state="expanded"] .media {
+    position: relative;
+    top: auto;
     min-height: 0;
     aspect-ratio: 16 / 9;
     margin: 0.7rem 0.7rem 0;
@@ -745,13 +870,13 @@
     grid-column: auto;
   }
 
-  .tile[data-state="expanded"]:not([data-media="true"]) .details {
+  .tile[data-state="expanded"]:not([data-media="true"]):not([data-media="poster"]) .details {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .tile[data-state="expanded"]:not([data-media="true"]) .metric,
-  .tile[data-state="expanded"]:not([data-media="true"]) .achievements,
-  .tile[data-state="expanded"]:not([data-media="true"]) .stack {
+  .tile[data-state="expanded"]:not([data-media="true"]):not([data-media="poster"]) .metric,
+  .tile[data-state="expanded"]:not([data-media="true"]):not([data-media="poster"]) .achievements,
+  .tile[data-state="expanded"]:not([data-media="true"]):not([data-media="poster"]) .stack {
     grid-column: auto;
     grid-row: auto;
   }

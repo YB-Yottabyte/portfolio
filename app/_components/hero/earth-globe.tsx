@@ -48,6 +48,9 @@ export function EarthGlobe({
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let size = 0;
+    // CSS-pixel size of the canvas box (the drawing space after setTransform).
+    let boxWidth = 0;
+    let boxHeight = 0;
     let frameId = 0;
     let visible = true;
     let lastTime = 0;
@@ -62,6 +65,8 @@ export function EarthGlobe({
       const rect = root.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       size = Math.min(rect.width, rect.height);
+      boxWidth = rect.width;
+      boxHeight = rect.height;
       canvas.width = Math.round(rect.width * dpr);
       canvas.height = Math.round(rect.height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -91,7 +96,10 @@ export function EarthGlobe({
     const front = (z: number) => Math.max(0, Math.min(1, 0.05 - z * 1.6));
 
     const draw = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      // Clear in CSS pixels: the context is scaled by the pixel ratio, so
+      // canvas.width would miss the right and bottom edges when it is below 1
+      // (a zoomed-out browser), leaving trails that build into solid bands.
+      ctx.clearRect(0, 0, boxWidth, boxHeight);
       if (!size) return;
 
       const ay = spin + tilt.x * 0.22;

@@ -453,6 +453,29 @@ button {
   background: rgb(34 48 40 / 78%);
 }
 
+/* Phones: once the page scrolls, back the floating logo + menu button with a
+   solid, blurred strip so content never shows through or collides with them. */
+@media (max-width: 48rem) {
+  .hero__topbar::before {
+    position: absolute;
+    z-index: -1;
+    inset: calc(-1 * var(--frame)) calc(-1 * var(--frame)) -0.6rem;
+    border-bottom: 1px solid rgb(243 238 225 / 8%);
+    background: rgb(7 9 8 / 88%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .hero__topbar[data-docked="true"]::before,
+  .hero__topbar[data-open="true"]::before {
+    opacity: 1;
+  }
+}
+
 .hero__menu-toggle {
   display: none;
   place-items: center;

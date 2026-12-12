@@ -25,7 +25,8 @@ export function EducationSection() {
       aria-labelledby="education-title"
       style={
         {
-          "--education-background": `url("${assetPath("asu-tempe-gallery.jpg")}")`,
+          "--education-background": `url("${assetPath("asu-a-mountain.jpg")}")`,
+          "--education-background-position": "70% center",
         } as CSSProperties
       }
     >

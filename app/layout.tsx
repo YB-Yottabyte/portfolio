@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 // Geist for titles, Inter for body text (see --font-grotesk / --font-public in globals.css).
@@ -18,14 +19,14 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const SITE_URL = "https://yb-yottabyte.github.io/portfolio/";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000/";
 const TITLE = "Sai Rithwik Kukunuri · Software Engineer · AI & Automation";
 const DESCRIPTION =
   "Computer Science at ASU Barrett (4.00 GPA) and incoming Digital Transformation intern at onsemi. I build AI agents, workflow automation, and full-stack software.";
 
 export const metadata: Metadata = {
-  // Origin only: Next adds the /portfolio base path to image URLs itself.
-  metadataBase: new URL("https://yb-yottabyte.github.io"),
+  // Origin only: Next adds any base path (/portfolio on GitHub Pages) itself.
+  metadataBase: new URL(new URL(SITE_URL).origin),
   title: TITLE,
   description: DESCRIPTION,
   openGraph: {
@@ -54,6 +55,8 @@ export default function RootLayout({
     >
       <body>
         {children}
+        {/* Vercel Web Analytics: cookie-free visitor counts. Only on Vercel. */}
+        {process.env.NEXT_PUBLIC_DEPLOY_TARGET === "vercel" && <Analytics />}
       </body>
     </html>
   );
