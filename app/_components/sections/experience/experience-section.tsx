@@ -48,8 +48,8 @@ const ALL_EXPERIENCES: Experience[] = [
     organization: "onsemi (ON Semiconductor) · Finance IT",
     role: "Finance (ERP) Digital Transformation Intern",
     client: null,
-    startDate: "Jan 2027",
-    endDate: "May 2027",
+    startDate: "Starts Jan 2027",
+    endDate: null,
     duration: null,
     location: "Scottsdale, Arizona · On-site",
     summary: (
@@ -72,7 +72,7 @@ const ALL_EXPERIENCES: Experience[] = [
   },
   {
     id: "winterton-capstone",
-    organization: "Winterton Brothers (Canada) · ASU CSE 485/486",
+    organization: "Winterton Brothers",
     role: "Software Engineer – Industry-Sponsored Capstone",
     client: null,
     startDate: "Sep 2026",

@@ -4,7 +4,7 @@ import { HiArrowUpRight } from "react-icons/hi2";
 import { assetPath } from "@/app/_lib/asset-path";
 import styles from "./certifications.module.css";
 
-type Issuer = "Amazon Web Services" | "Udemy";
+type Issuer = "Amazon Web Services" | "Udemy" | "SANS Institute";
 
 type Credential = {
   name: string;
@@ -26,6 +26,7 @@ type Credential = {
 const ISSUERS: Record<Issuer, { code: string; color: string }> = {
   "Amazon Web Services": { code: "AWS", color: "#ff9900" },
   Udemy: { code: "U", color: "#b47cf2" },
+  "SANS Institute": { code: "SANS", color: "#16a394" },
 };
 
 /**
@@ -56,8 +57,13 @@ const CERTIFICATIONS: Credential[] = [
   },
 ];
 
-/** Udemy courses. Add a `date` and certificate `url` when you have them. */
+/** Courses and training. Add a `date` and certificate `url` when you have them. */
 const COURSES: Credential[] = [
+  {
+    name: "SANS Foundations – Core Knowledge & Practical Skills",
+    issuer: "SANS Institute",
+    date: "Jun 2024",
+  },
   {
     name: "Snowflake – The Complete Masterclass",
     issuer: "Udemy",
@@ -148,8 +154,8 @@ export function Certifications() {
         </section>
 
         {courses.length > 0 && (
-          <section className={styles.group} aria-label="Udemy courses">
-            <p className={styles.groupLabel}>Training · Udemy</p>
+          <section className={styles.group} aria-label="Courses and training">
+            <p className={styles.groupLabel}>Training · Courses</p>
             <ul className={styles.list}>
               {courses.map((item) => (
                 <CredentialCard key={item.name} item={item} />

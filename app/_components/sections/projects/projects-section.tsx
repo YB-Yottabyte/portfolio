@@ -35,6 +35,15 @@ type Project = {
   liveLink?: string;
   /** Key results shown on the tile when it has no screenshot. */
   stats?: { value: string; label: string }[];
+  /** Collaborators shown in the expanded view. `photo` (public/images/team/)
+      replaces the initials badge; `url` is their LinkedIn or GitHub profile. */
+  team?: { name: string; url?: string; role?: string; photo?: string }[];
+};
+
+/** "Sachin Shivanand Shankarikoppa" -> "SS": first and last initials. */
+const initialsOf = (name: string) => {
+  const parts = name.split(" ").filter(Boolean);
+  return parts.length > 1 ? parts[0][0] + parts[parts.length - 1][0] : parts[0][0];
 };
 
 const GITHUB_PROFILE = "https://github.com/YB-Yottabyte";
@@ -68,6 +77,12 @@ const PROJECTS: Project[] = [
     image: assetPath("projects/erp-ticket-agent-poster.jpg"),
     imageLayout: "poster",
     link: "https://github.com/YB-Yottabyte/erp-ticket-agent-capstone",
+    team: [
+      { name: "Neil Ravikumar", url: "https://github.com/NeilR9" },
+      { name: "Kartheek Mathi", url: "https://github.com/Kartheek-Mathi" },
+      { name: "Sindhu Thati", url: "https://github.com/Thati0103" },
+      { name: "Sachin Shivanand Shankarikoppa", url: "https://github.com/sachinsss", role: "Stakeholder" },
+    ],
   },
   {
     id: "medix",
@@ -380,6 +395,33 @@ export function ProjectsSection() {
                     </div>
                   )}
 
+                  {project.team && !compact && !expanded && (() => {
+                    const teammates = project.team.filter((member) => !member.role);
+                    const firstNames = teammates.map((member) => member.name.split(" ")[0]);
+                    const names =
+                      firstNames.length > 1
+                        ? `${firstNames.slice(0, -1).join(", ")} & ${firstNames[firstNames.length - 1]}`
+                        : firstNames[0];
+                    return (
+                      <p className={styles.teamRow}>
+                        <span className={styles.teamStack} aria-hidden="true">
+                          {teammates.map((member) =>
+                            member.photo ? (
+                              <Image key={member.name} className={styles.avatar} src={member.photo} alt="" width={40} height={40} />
+                            ) : (
+                              <span key={member.name} className={styles.avatar}>
+                                {initialsOf(member.name)}
+                              </span>
+                            ),
+                          )}
+                        </span>
+                        <span>
+                          Team of {teammates.length + 1} · with {names}
+                        </span>
+                      </p>
+                    );
+                  })()}
+
                   {expanded && (
                     <div id={detailsId} className={styles.details}>
                       {/\d/.test(project.metric) && (
@@ -401,6 +443,36 @@ export function ProjectsSection() {
                           ))}
                         </div>
                       </div>
+                      {project.team && (
+                        <div className={styles.stack}>
+                          <p className={styles.stackLabel}>Built with</p>
+                          <div className={`${styles.tags} ${styles.team}`}>
+                            {project.team.map((member) => {
+                              const label = member.role ? `${member.role}: ${member.name}` : member.name;
+                              const initials = initialsOf(member.name);
+                              const avatar = member.photo ? (
+                                <Image className={styles.avatar} src={member.photo} alt="" width={40} height={40} />
+                              ) : (
+                                <span className={styles.avatar} aria-hidden="true">
+                                  {initials}
+                                </span>
+                              );
+                              return member.url ? (
+                                <a key={member.name} href={member.url} target="_blank" rel="noreferrer">
+                                  {avatar}
+                                  {label}
+                                  <HiArrowUpRight aria-hidden="true" />
+                                </a>
+                              ) : (
+                                <span key={member.name}>
+                                  {avatar}
+                                  {label}
+                                </span>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
                     </div>
                   )}
 
