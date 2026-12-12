@@ -91,13 +91,14 @@ const PROJECTS: Project[] = [
     date: "Medical video question answering",
     category: "AI / ML",
     description:
-      "A full-stack app that answers medical-procedure questions with cited, timestamped video clips, and abstains when the evidence is missing.",
+      "A generative-AI medical video assistant: an LLM chat agent answers procedure questions through a grounded RAG pipeline, citing timestamped video clips and abstaining when the evidence is missing.",
     achievements: [
-      "Built a Next.js/React chat frontend and a FastAPI backend that retrieve relevant MedVidQA videos, localize the answering segment, and cite it with timestamps.",
-      "Fine-tuned a reranker that raised right-video accuracy from 58.6% to 65.5%.",
+      "Built an LLM chat agent with tool calling (Vercel AI SDK) in a Next.js/React frontend that searches the MedVidQA procedure corpus and analyzes attached medical images through a FastAPI backend.",
+      "Designed a grounded RAG pipeline: semantic video retrieval, timestamp localization, and structured answers from Qwen text and vision models via an OpenAI-compatible LLM API, with every citation checked against the transcript.",
+      "Fine-tuned a MiniLM cross-encoder reranker that raised right-video accuracy from 58.6% to 65.5%.",
       "Set up GitHub Actions CI running lint, TypeScript type checks, unit tests, and a production build on every pull request.",
     ],
-    technologies: ["Python", "FastAPI", "Next.js", "React", "TypeScript", "PostgreSQL", "Redis", "GitHub Actions"],
+    technologies: ["LLM Agents", "Generative AI", "RAG", "Qwen LLM API", "Vision-Language Models", "Sentence Transformers", "FastAPI", "Next.js", "TypeScript", "PostgreSQL"],
     metric: "65.5%",
     metricLabel: "Right-video accuracy (from 58.6%)",
     color: "#76c7c0",
