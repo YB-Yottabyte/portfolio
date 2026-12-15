@@ -33,6 +33,8 @@ type Experience = {
   logo: string | null;
   logoCode: string;
   link: string | null;
+  /** Text for the link button; defaults to "Visit organization". */
+  linkLabel?: string;
   /** Shows an "Incoming" badge (role hasn't started yet). */
   incoming?: boolean;
   /**
@@ -138,24 +140,48 @@ const ALL_EXPERIENCES: Experience[] = [
     location: "Tempe, Arizona · Hybrid",
     summary: (
       <>
-        Conducts research under Prof. Joshua Daymude through the{" "}
-        <strong>Biocomputing Scholars Program at ASU</strong>, investigating
-        IPv4 IPID behavior under bursty network traffic to better understand
-        its security, predictability, and traffic-modeling implications.
+        Collaborative research with Xinyu Guan under Prof. Joshua Daymude
+        through the <strong>Biocomputing Scholars Program at ASU</strong>,
+        analyzing how bursty network traffic affects the correctness and
+        security of IPv4 IPID selection.
       </>
     ),
     impact: [
-      "Modeled IPID behavior under bursty network traffic using MMPP, improving on traditional Poisson assumptions.",
-      "Identified weaknesses in IPID selection methods affecting security and predictability.",
-      "Built Python simulations and analytical models to evaluate collision risk and attack behavior.",
+      "Extended a Poisson-based analysis of seven IPID selection schemes to bursty MMPP traffic, fit to a real YouTube trace.",
+      "Showed silent traffic periods raise off-path attack success up to 63× for Global and Per-Destination counters, while Linux's Per-Bucket scheme stays secure.",
+      "Replaced Monte Carlo simulation with exact O(M log M) DFT-based formulas, validated against an independent Python simulator.",
     ],
-    technologies: ["Python", "MMPP", "Network Security", "Traffic Modeling"],
+    technologies: ["Python", "MMPP", "Network Security", "Probability Theory"],
     visual: "research",
     kind: "Research",
     logo: assetPath("images/biodesign.png"),
     logoCode: "ASU",
+    link: assetPath("research/ipid-mmpp-poster.pdf"),
+    linkLabel: "View research poster",
+  },
+  {
+    id: "engineering-tutor",
+    organization: "Ira A. Fulton Schools of Engineering",
+    role: "Engineering Tutor",
+    client: null,
+    startDate: "Aug 2026",
+    endDate: "Sep 2026",
+    duration: "2 mos",
+    location: "Tempe, Arizona · On-site",
+    summary:
+      "Tutored students in C and C++ across Data Structures and Algorithms (CSE 310), Operating Systems (CSE 330), and Principles of Programming Languages (CSE 340).",
+    impact: [
+      "Helped students work through memory management, Linux processes, concurrency, and parsers.",
+      "Guided debugging of C/C++ assignments and exam preparation for upper-division CS courses.",
+    ],
+    technologies: ["C", "C++", "Data Structures", "Operating Systems", "Linux"],
+    visual: "teaching",
+    kind: "Teaching",
+    logo: assetPath("images/asu.png"),
+    logoCode: "ASU",
     link: null,
-  },  {
+  },
+  {
     id: "undergraduate-teaching-assistant",
     organization: "Arizona State University · CSE 360",
     role: "Undergraduate Teaching Assistant",
@@ -165,11 +191,11 @@ const ALL_EXPERIENCES: Experience[] = [
     duration: "3 mos",
     location: "Tempe, Arizona",
     summary:
-      "Supported students in CSE 360 (Introduction to Software Engineering) with Java, JavaFX, SQL, GitHub, Jira, JUnit, UML, debugging, testing, and software engineering workflows.",
+      "Supported 35+ students in CSE 360 (Introduction to Software Engineering) through office hours on Java and JavaFX projects, debugging, and testing.",
     impact: [
-      "Diagnosed implementation, database, testing, and version-control issues through office hours, code reviews, and structured technical troubleshooting.",
-      "Created technical documentation and collaborated with instructors and course staff to communicate requirements.",
-      "Tracked student concerns and helped resolve recurring technical issues across the course.",
+      "Mentored students through Java and JavaFX course projects, debugging, and JUnit testing.",
+      "Coached student teams on object-oriented design, UML, and Agile practices with GitHub, Jira, and Scrum.",
+      "Helped teams turn project requirements into working, well-structured applications.",
     ],
     technologies: ["Java", "JavaFX", "SQL", "JUnit", "GitHub", "Jira", "UML"],
     visual: "teaching",
@@ -210,11 +236,11 @@ const ALL_EXPERIENCES: Experience[] = [
     duration: "5 mos",
     location: "Tempe, Arizona",
     summary:
-      "Led a data-integration project for the Arizona Technology Council, focused on backend development, REST API design, and secure data workflows.",
+      "Led a 4-person team in ASU's EPICS program (FSE 104) on a data-integration project for the Arizona Technology Council.",
     impact: [
-      "Coordinated team tasks, planning, and technical decisions to keep development aligned with client requirements.",
-      "Built and improved backend services using Flask, Spring Boot, and AWS for scalable data processing.",
-      "Developed secure data pipelines and API endpoints while reducing manual handling and streamlining operations.",
+      "Coordinated planning, tasks, and technical decisions around the client's requirements.",
+      "Built backend services and secure REST API data pipelines with Flask, Spring Boot, and AWS.",
+      "Reduced manual data handling for the council by automating its data workflows.",
     ],
     technologies: ["Flask", "Spring Boot", "AWS", "REST APIs"],
     visual: "community",
@@ -374,7 +400,7 @@ function RoleDetails({ experience }: { experience: Experience }) {
 
         {experience.link && (
           <a href={experience.link} target="_blank" rel="noreferrer noopener">
-            Visit organization
+            {experience.linkLabel ?? "Visit organization"}
             <HiArrowUpRight aria-hidden="true" />
           </a>
         )}
