@@ -53,8 +53,8 @@ export function EducationSection() {
 
               <div className={styles.nextDegree}>
                 <p>Next · Master&apos;s</p>
-                <h3>M.S. in Robotics and Autonomous Systems</h3>
-                <span>AI concentration · Expected May 2028</span>
+                <h3>M.S. in Computer Science</h3>
+                <span>Accelerated program · Expected May 2028</span>
               </div>
 
               <div className={styles.metrics} aria-label="Academic highlights">

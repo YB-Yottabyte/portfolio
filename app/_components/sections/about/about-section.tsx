@@ -62,8 +62,8 @@ export function AboutSection() {
                 University&apos;s Barrett, The Honors College, with a minor in{" "}
                 <strong>Data Science</strong>{" "}and a 4.00 GPA. I&apos;m
                 continuing into an{" "}
-                <strong>M.S. in Robotics and Autonomous Systems</strong>{" "}(AI
-                concentration), expected May 2028.
+                <strong>M.S. in Computer Science</strong>, expected May
+                2028.
               </p>
 
               <p>
