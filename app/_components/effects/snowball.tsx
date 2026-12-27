@@ -8,7 +8,7 @@ type Bit = { x: number; y: number; vx: number; vy: number; size: number; life: n
 type Ball = { x: number; y: number; vx: number; vy: number; r: number; age: number; angle: number; held: boolean; bounces: number; };
 
 /** Pressing on any of these does its normal job instead of making a snowball. */
-const BUSY = "a, button, input, textarea, select, summary, dialog, article, figure, nav, [role='region']";
+const BUSY = ".hero__menu, .hero__topbar, a, button, input, textarea, select, summary, dialog, article, figure, nav, [role='region']";
 const HOLD_MS = 160;
 /** Moving further than this before the hold is up means scrolling or selecting. */
 const HOLD_SLOP = 8;
