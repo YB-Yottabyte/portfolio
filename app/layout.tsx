@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { SEASON_SCRIPT } from "@/app/_lib/season";
 import "./globals.css";
 
 // Geist for titles, Inter for body text (see --font-grotesk / --font-public in globals.css).
@@ -94,8 +95,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      // The script below adds data-season before React starts.
+      suppressHydrationWarning
       className={`${geist.variable} ${inter.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SEASON_SCRIPT }} />
+      </head>
       <body>
         <script
           type="application/ld+json"
