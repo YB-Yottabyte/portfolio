@@ -23,10 +23,19 @@ export function SectionMotion() {
       frameId = 0;
       const viewportHeight = window.innerHeight;
       const revealStart = viewportHeight * 0.96;
-      const revealEnd = viewportHeight * 0.58;
+      const scrollRemaining = Math.max(
+        0,
+        document.documentElement.scrollHeight - viewportHeight - window.scrollY,
+      );
 
       sections.forEach((section) => {
         const top = section.getBoundingClientRect().top;
+        // A short last section can't scroll as high as the others, so it is
+        // fully shown by the time the page ends.
+        const revealEnd = Math.min(
+          viewportHeight * 0.9,
+          Math.max(viewportHeight * 0.58, top - scrollRemaining),
+        );
         const linearProgress = Math.min(
           1,
           Math.max(0, (revealStart - top) / (revealStart - revealEnd)),
