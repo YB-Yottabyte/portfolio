@@ -1,223 +1,60 @@
+/* One full screen with only the icons, centered. */
 .section {
   position: relative;
+  display: grid;
   min-width: 0;
-  padding: clamp(5rem, 9vw, 8.5rem) var(--page-gutter);
+  min-height: 100svh;
+  padding: 5.5rem var(--page-gutter);
+  place-items: center;
   overflow: clip;
-  scroll-margin-top: 0;
-  border-top: 1px solid rgb(243 238 225 / 8%);
-  border-bottom: 1px solid rgb(243 238 225 / 8%);
-  background: linear-gradient(180deg, #090909 0%, #070707 100%);
   color: var(--cream);
   isolation: isolate;
 }
 
-.inner {
-  position: relative;
-  width: 100%;
-  max-width: var(--content-width);
-  min-width: 0;
-  margin-inline: auto;
+.links {
+  display: flex;
+  padding: 0;
+  margin: 0;
+  justify-content: center;
+  list-style: none;
 }
 
-.sectionHeader {
+.link {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(20rem, 0.62fr);
-  gap: clamp(3rem, 9vw, 9rem);
-  margin-bottom: clamp(2.5rem, 5vw, 4rem);
-  align-items: end;
-}
-
-.introduction {
-  display: grid;
-  max-width: 46rem;
-  gap: 1.35rem;
-}
-
-.eyebrow {
-  color: var(--accent);
-  font-family: var(--font-public), Arial, Helvetica, sans-serif;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.title {
-  max-width: 13ch;
-  color: var(--cream);
-  font-family: var(--font-grotesk), sans-serif;
-  font-size: clamp(2.65rem, 4.6vw, 4.75rem);
-  font-weight: 350;
-  letter-spacing: -0.05em;
-  line-height: 0.98;
-  text-wrap: balance;
-}
-
-.title em {
-  color: var(--accent);
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 400;
-  letter-spacing: -0.04em;
-}
-
-.description {
-  max-width: 60ch;
-  margin: 0 0 0.35rem;
-  color: rgb(243 238 225 / 78%);
-  font-family: var(--font-public), Arial, Helvetica, sans-serif;
-  font-size: clamp(1rem, 0.94rem + 0.25vw, 1.15rem);
-  line-height: 1.72;
-  text-wrap: pretty;
-}
-
-.contactPanel {
-  display: grid;
-  padding-top: 1.15rem;
-  border-top: 1px solid rgb(243 238 225 / 12%);
-}
-
-.direct {
-  display: grid;
-  gap: 1.25rem;
-}
-
-.direct h3 {
-  color: rgb(195 223 110 / 66%);
-  font-family: var(--font-public), Arial, Helvetica, sans-serif;
-  font-size: 0.86rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.socialLinks {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-block: 1px solid rgb(243 238 225 / 10%);
-}
-
-.socialLink {
-  display: grid;
-  grid-template-columns: 2.65rem minmax(0, 1fr) 1.2rem;
-  min-height: 5.25rem;
-  padding: 1.15rem 1.25rem;
-  align-items: center;
-  gap: 0.85rem;
-  border: 0;
-  background: transparent;
-  color: var(--cream);
-  text-decoration: none;
-  transition: background 0.25s ease, color 0.25s ease;
-}
-
-.socialLink + .socialLink {
-  border-left: 1px solid rgb(243 238 225 / 10%);
-}
-
-.socialLink:hover {
-  background: rgb(243 238 225 / 3%);
-}
-
-.socialIcon {
-  display: grid;
-  width: 2.65rem;
-  height: 2.65rem;
+  width: clamp(3.4rem, 7.4vw, 8.75rem);
+  aspect-ratio: 1;
   place-items: center;
-  border: 1px solid rgb(243 238 225 / 14%);
-  border-radius: 0.35rem;
-  color: rgb(195 223 110 / 78%);
+  border-radius: 0.75rem;
+  color: var(--cream);
+  transition:
+    color 0.35s ease,
+    transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 
-.socialIcon svg {
-  width: 1.15rem;
-  height: 1.15rem;
+.link svg {
+  width: clamp(2.3rem, 3.5vw, 4.25rem);
+  height: clamp(2.3rem, 3.5vw, 4.25rem);
 }
 
-.socialCopy {
-  display: grid;
-  min-width: 0;
+.link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
 
-.socialCopy strong {
-  font-family: var(--font-grotesk), sans-serif;
-  font-size: 1rem;
-  font-weight: 550;
-}
-
-.linkArrow {
-  width: 1rem;
-  height: 1rem;
-  color: rgb(243 238 225 / 44%);
-  transition: color 0.25s ease, transform 0.25s ease;
-}
-
-.socialLink:hover .linkArrow {
-  color: var(--accent);
-  transform: translate(0.12rem, -0.12rem);
-}
-
-@media (max-width: 64rem) {
-  .sectionHeader {
-    grid-template-columns: minmax(0, 1fr) minmax(20rem, 0.8fr);
-    gap: 3rem;
+/* Pointing at one icon lifts it and dims the others. */
+@media (hover: hover) {
+  .links:has(.link:hover) .link:not(:hover) {
+    color: rgb(243 238 225 / 32%);
   }
 
-  .title {
-    font-size: clamp(2.35rem, 5vw, 3.75rem);
-  }
-
-  .socialLinks {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .socialLink:nth-child(3) {
-    border-top: 1px solid rgb(243 238 225 / 10%);
-    border-left: 0;
-  }
-
-  .socialLink:nth-child(4) {
-    border-top: 1px solid rgb(243 238 225 / 10%);
-  }
-}
-
-@media (max-width: 48rem) {
-  .section {
-    padding-block: clamp(4.5rem, 14vw, 6rem);
-  }
-
-  .sectionHeader {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .socialLinks {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .socialLink + .socialLink {
-    border-top: 1px solid rgb(243 238 225 / 10%);
-    border-left: 0;
-  }
-
-  .introduction {
-    max-width: none;
-  }
-}
-
-@media (max-width: 34rem) {
-  .socialLink {
-    grid-template-columns: 2.5rem minmax(0, 1fr) 1rem;
-    padding-inline: 0.75rem;
-  }
-
-  .socialIcon {
-    width: 2.5rem;
-    height: 2.5rem;
+  .links .link:hover {
+    color: var(--accent);
+    transform: translateY(-0.35rem);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .socialLink,
-  .linkArrow {
-    transition: none;
+  .links .link:hover {
+    transform: none;
   }
 }

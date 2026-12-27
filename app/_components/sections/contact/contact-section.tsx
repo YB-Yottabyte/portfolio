@@ -1,8 +1,4 @@
-import { HiOutlineDocumentText, HiOutlineMail } from "react-icons/hi";
-import { HiArrowUpRight } from "react-icons/hi2";
-import { FaLinkedinIn } from "react-icons/fa";
-import { SiGithub } from "react-icons/si";
-import { InterfaceGrid } from "@/app/_components/effects/interface-grid";
+import { FaEnvelope, FaFileLines, FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
 import { assetPath } from "@/app/_lib/asset-path";
 import styles from "./contact-section.module.css";
 
@@ -11,29 +7,15 @@ const RESUME_PATH = assetPath(
   "Sai%20Rithwik%20Kukunuri%20Resume.pdf",
 );
 
-const DIRECT_LINKS = [
-  {
-    label: "Email",
-    href: `mailto:${EMAIL}`,
-    icon: HiOutlineMail,
-  },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/rithwik0801",
-    icon: FaLinkedinIn,
-  },
-  {
-    label: "GitHub",
-    href: "https://github.com/YB-Yottabyte",
-    icon: SiGithub,
-  },
-  {
-    label: "Resume",
-    href: RESUME_PATH,
-    icon: HiOutlineDocumentText,
-  },
+const LINKS = [
+  { label: "Email", href: `mailto:${EMAIL}`, icon: FaEnvelope },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/rithwik0801", icon: FaLinkedin },
+  { label: "GitHub", href: "https://github.com/YB-Yottabyte", icon: FaGithub },
+  { label: "X", href: "https://x.com/SaiRithwik2028", icon: FaXTwitter },
+  { label: "Resume", href: RESUME_PATH, icon: FaFileLines },
 ] as const;
 
+/** The last screen: just the ways to reach me, as large icons. */
 export function ContactSection() {
   return (
     <section
@@ -41,57 +23,29 @@ export function ContactSection() {
       className={styles.section}
       aria-labelledby="contact-title"
     >
-      <InterfaceGrid variant="contact" />
-      <div className={styles.inner}>
-        <header className={styles.sectionHeader}>
-          <div className={styles.introduction}>
-            <p className={styles.eyebrow}>Contact · let’s connect</p>
-            <h2 id="contact-title" className={styles.title}>
-              Let’s <em>connect</em>
-            </h2>
-          </div>
-          <p className={styles.description}>
-            Feel free to reach out to chat or talk about opportunities! :)
-          </p>
-        </header>
+      <h2 id="contact-title" className="sr-only">
+        Contact
+      </h2>
+      <ul className={styles.links}>
+        {LINKS.map(({ label, href, icon: Icon }) => {
+          const external = !href.startsWith("mailto:");
 
-        <div className={styles.contactPanel}>
-          <div className={styles.direct}>
-            <h3>Reach me directly</h3>
-            <div className={styles.socialLinks}>
-              {DIRECT_LINKS.map((link) => {
-                const Icon = link.icon;
-                const external =
-                  link.href.startsWith("http") || link.href.endsWith(".pdf");
-
-                return (
-                  <a
-                    key={link.label}
-                    className={styles.socialLink}
-                    href={link.href}
-                    target={external ? "_blank" : undefined}
-                    rel={external ? "noreferrer noopener" : undefined}
-                    data-resume-viewer={
-                      link.href === RESUME_PATH ? true : undefined
-                    }
-                  >
-                    <span className={styles.socialIcon} aria-hidden="true">
-                      <Icon />
-                    </span>
-                    <span className={styles.socialCopy}>
-                      <strong>{link.label}</strong>
-                    </span>
-                    <HiArrowUpRight
-                      className={styles.linkArrow}
-                      aria-hidden="true"
-                    />
-                  </a>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </div>
+          return (
+            <li key={label}>
+              <a
+                className={styles.link}
+                aria-label={label}
+                href={href}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noreferrer noopener" : undefined}
+                data-resume-viewer={href === RESUME_PATH ? true : undefined}
+              >
+                <Icon aria-hidden="true" />
+              </a>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }
