@@ -56,7 +56,7 @@
 }
 
 .title em {
-  color: #76c7c0;
+  color: var(--accent-2);
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 400;
   letter-spacing: -0.04em;
@@ -69,7 +69,7 @@
 
 .headerAside > p {
   max-width: 35rem;
-  color: rgb(243 238 225 / 62%);
+  color: rgb(243 238 225 / 64%);
   font-size: clamp(0.94rem, 0.9rem + 0.2vw, 1.06rem);
   line-height: 1.7;
 }
@@ -85,7 +85,7 @@
   justify-content: center;
   border: 1px solid color-mix(in srgb, var(--project-color) 48%, transparent);
   border-radius: 50%;
-  background: rgb(8 13 10 / 88%);
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
   color: color-mix(in srgb, var(--project-color) 88%, white 8%);
   text-decoration: none;
   transition:
@@ -98,7 +98,7 @@
 .githubButton:hover,
 .githubButton:focus-visible {
   border-color: var(--project-color);
-  background: color-mix(in srgb, var(--project-color) 13%, rgb(6 10 8));
+  background: color-mix(in srgb, var(--project-color) 13%, var(--panel));
   color: var(--cream);
   outline: none;
   transform: translateY(-1px);
@@ -133,9 +133,9 @@
 
 .filters button:hover,
 .filters button[aria-pressed="true"] {
-  border-color: rgb(118 199 192 / 36%);
-  background: rgb(118 199 192 / 7%);
-  color: #76c7c0;
+  border-color: color-mix(in srgb, var(--accent-2) 36%, transparent);
+  background: color-mix(in srgb, var(--accent-2) 7%, transparent);
+  color: var(--accent-2);
 }
 
 /* ---------- Toolbar: label + category filters ---------- */
@@ -146,7 +146,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  color: #76c7c0;
+  color: var(--accent-2);
   font-size: 0.62rem;
 }
 
@@ -161,7 +161,7 @@
 }
 
 .tile {
-  --project-color: #76c7c0;
+  --project-color: var(--accent-2);
 
   position: relative;
   display: flex;
@@ -176,7 +176,7 @@
       color-mix(in srgb, var(--project-color) 9%, transparent),
       transparent 55%
     ),
-    rgb(14 14 14 / 92%);
+    color-mix(in srgb, var(--panel) 92%, transparent);
   box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 22%);
   isolation: isolate;
   transition:
@@ -217,13 +217,13 @@
   overflow: hidden;
   border: 1px solid rgb(243 238 225 / 8%);
   border-radius: clamp(0.7rem, 1.4vw, 1rem);
-  background: #0d0d0d;
+  background: var(--panel);
 }
 
 .media::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 45%, rgb(14 14 14 / 70%) 100%);
+  background: linear-gradient(180deg, transparent 45%, color-mix(in srgb, var(--panel) 70%, transparent) 100%);
   content: "";
 }
 
@@ -380,7 +380,7 @@
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
   border-radius: 50%;
-  background: color-mix(in srgb, var(--accent) 14%, rgb(8 8 8));
+  background: color-mix(in srgb, var(--accent) 14%, var(--panel));
   color: var(--accent);
   font-family: var(--font-geist-mono), monospace;
   font-size: 0.52rem;
@@ -395,7 +395,7 @@
   margin: 0;
   gap: 0.55rem;
   align-items: center;
-  color: rgb(243 238 225 / 62%);
+  color: rgb(243 238 225 / 64%);
   font-size: 0.72rem;
 }
 
@@ -405,7 +405,7 @@
 
 .teamStack .avatar {
   margin-left: -0.2rem;
-  box-shadow: 0 0 0 2px rgb(12 12 12);
+  box-shadow: 0 0 0 2px var(--panel);
 }
 
 .teamStack .avatar:first-child {
@@ -435,7 +435,7 @@
   gap: 0.45rem;
   border: 1px solid color-mix(in srgb, var(--project-color) 33%, transparent);
   border-radius: 999px;
-  background: rgb(6 10 8 / 62%);
+  background: color-mix(in srgb, var(--panel) 62%, transparent);
   color: color-mix(in srgb, var(--project-color) 88%, white 8%);
   font-family: var(--font-public), Arial, Helvetica, sans-serif;
   font-size: 0.74rem;
@@ -452,7 +452,7 @@
 .detailsButton:hover,
 .detailsButton:focus-visible {
   border-color: var(--project-color);
-  background: color-mix(in srgb, var(--project-color) 13%, rgb(6 10 8));
+  background: color-mix(in srgb, var(--project-color) 13%, var(--panel));
   color: var(--cream);
   outline: none;
   transform: translateY(-1px);
@@ -488,7 +488,7 @@
       color-mix(in srgb, var(--project-color) 9%, transparent),
       transparent 70%
     ),
-    rgb(12 13 12);
+    var(--panel);
 }
 
 .stats dd {
@@ -502,7 +502,7 @@
 }
 
 .stats dt {
-  color: rgb(243 238 225 / 62%);
+  color: rgb(243 238 225 / 64%);
   font-family: var(--font-geist-mono), monospace;
   font-size: 0.6rem;
   letter-spacing: 0.11em;
@@ -591,7 +591,7 @@
   padding: 0.35rem 0.7rem;
   border: 1px solid rgb(243 238 225 / 14%);
   border-radius: 999px;
-  background: rgb(10 12 11 / 78%);
+  background: color-mix(in srgb, var(--panel) 78%, transparent);
   color: var(--cream);
   font-family: var(--font-geist-mono), monospace;
   font-size: 0.66rem;
@@ -848,14 +848,6 @@
 }
 
 /* ---------- Responsive ---------- */
-
-/* Keep tiles clear of the fixed side rail on wide screens (same as News). */
-@media (min-width: 78.001rem) {
-  .toolbar,
-  .bento {
-    padding-right: 4.5rem;
-  }
-}
 
 @media (max-width: 64rem) {
   .bento {

@@ -3,7 +3,6 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { flushSync } from "react-dom";
 import Image from "next/image";
-import { InterfaceGrid } from "@/app/_components/effects/interface-grid";
 import { HiArrowUpRight, HiXMark } from "react-icons/hi2";
 import { SiGithub } from "react-icons/si";
 import { assetPath } from "@/app/_lib/asset-path";
@@ -58,10 +57,10 @@ const PROJECTS: Project[] = [
     description:
       "An AI agent that finds why ERP orders and invoices are stuck and proves the root cause with verified database records, handing the ticket to a person when it can't.",
     achievements: [
-      "Built the agent loop, tool dispatcher, evidence verifier, and recovery logic from scratch in Python, without an agent framework, so every step stays visible, testable, and bounded.",
-      "Investigates adaptively with 8 allowlisted read-only tools, averaging 3.4 lookups per ticket versus 7.5 for a fixed checklist.",
-      "Re-checks every cited record against the database: 202/202 citations correct, 0 invented records, and 12/12 out-of-scope tickets escalated instead of guessed.",
-      "Diagnoses six root causes, from customer holds to silently failing sync jobs; rejects prompt-injection and fake-evidence attempts, with 57 passing tests.",
+      "Built the agent loop, tool dispatcher, and evidence verifier from scratch in Python, with no agent framework, so every step can be inspected and tested.",
+      "Cut lookups per ticket from 7.5 to 3.4 versus a fixed checklist by letting the agent choose its next query from 8 read-only tools.",
+      "Verified 202 of 202 citations with 0 invented records by re-checking every cited value against the database before answering.",
+      "Escalated 12 of 12 out-of-scope tickets instead of guessing, and rejected prompt-injection and fake-evidence attempts across 57 passing tests.",
     ],
     technologies: ["Python", "Agentic AI", "LLM Tool Calling", "SQLite", "Qwen", "Groq"],
     metric: "202/202",
@@ -72,7 +71,7 @@ const PROJECTS: Project[] = [
       { value: "3.4 vs 7.5", label: "Lookups per ticket vs checklist" },
       { value: "12/12", label: "Out-of-scope tickets escalated" },
     ],
-    color: "#c3df6e",
+    color: "var(--accent)",
     size: "lg",
     image: assetPath("projects/erp-ticket-agent-poster.jpg"),
     imageLayout: "poster",
@@ -91,21 +90,21 @@ const PROJECTS: Project[] = [
     date: "Medical video question answering",
     category: "AI / ML",
     description:
-      "A generative-AI medical video assistant: an LLM chat agent answers procedure questions through a grounded RAG pipeline, citing timestamped video clips and abstaining when the evidence is missing.",
+      "An LLM chat agent that answers medical how-to questions with the exact moment in a real instructional video, cites the evidence for every step, and says so when it isn't sure.",
     achievements: [
-      "Built an LLM chat agent with tool calling (Vercel AI SDK) in a Next.js/React frontend that searches the MedVidQA procedure corpus and analyzes attached medical images through a FastAPI backend.",
-      "Designed a grounded RAG pipeline: semantic video retrieval, timestamp localization, and structured answers from Qwen text and vision models via an OpenAI-compatible LLM API, with every citation checked against the transcript.",
-      "Fine-tuned a MiniLM cross-encoder reranker that raised right-video accuracy from 58.6% to 65.5%.",
-      "Set up GitHub Actions CI running lint, TypeScript type checks, unit tests, and a production build on every pull request.",
+      "Raised right-video accuracy from 58.6% to 65.5% on 145 validation questions by fine-tuning a MiniLM reranker inside a trained video selector.",
+      "Added a confidence gate that is right 92% of the time when it marks an answer confident, and warns the user when it isn't.",
+      "Built a grounded RAG pipeline over about 850 how-to videos that finds the right 90-second moment and ties every step of the answer to transcript lines.",
+      "Shipped a Next.js chat agent with tool calling and image questions on a FastAPI backend, with CI for tests, types, security, and production builds.",
     ],
     technologies: ["LLM Agents", "Generative AI", "RAG", "Qwen LLM API", "Vision-Language Models", "Sentence Transformers", "FastAPI", "Next.js", "TypeScript", "PostgreSQL"],
     metric: "65.5%",
     metricLabel: "Right-video accuracy (from 58.6%)",
-    color: "#76c7c0",
+    color: "var(--accent-2)",
     size: "sm",
-    image: assetPath("projects/medix-mascot.jpg"),
-    imageLayout: "wide",
+    image: assetPath("projects/medix-site.jpg"),
     link: "https://github.com/YB-Yottabyte/Medix",
+    liveLink: "https://medix-orpin.vercel.app",
   },
   {
     id: "chip-market-insights",
@@ -116,9 +115,9 @@ const PROJECTS: Project[] = [
     description:
       "An ETL pipeline and Power BI dashboard tracking global semiconductor sales, regional trends, and financials for onsemi, NVIDIA, AMD, Intel, Texas Instruments, and Micron.",
     achievements: [
-      "Extracts SEC Company Facts and WSTS market data in Python, normalizes it into fiscal quarters, and derives missing Q4 values from annual totals.",
-      "Loads a SQL model of dimensions, facts, and reporting views, with data-quality checks that stop the pipeline before bad data is loaded.",
-      "Built Power BI dashboards for revenue growth, margins, R&D intensity, CAGR, and regional growth, including onsemi against the global market.",
+      "Built a Python ETL pipeline that turns SEC filings and WSTS market data into comparable fiscal quarters for six chipmakers, deriving missing Q4 values from annual totals.",
+      "Protected reporting accuracy with data-quality checks that stop the pipeline before bad data reaches the SQL model.",
+      "Designed Power BI dashboards for revenue growth, margins, R&D intensity, and regional sales, including onsemi against the global market.",
     ],
     technologies: ["Python", "SQL", "Power BI", "ETL", "SEC EDGAR API", "Data Validation"],
     metric: "6",
@@ -137,14 +136,14 @@ const PROJECTS: Project[] = [
     description:
       "A full-stack AI stock-research platform for exploring U.S. stocks with live market data, company insights, news, charts, semantic search, and an AI finance assistant.",
     achievements: [
-      "Implemented semantic stock search for natural-language queries and live market dashboards with prices, trending symbols, charts, and activity.",
-      "Created company pages with financial statistics, business details, news, and historical charts.",
-      "Integrated a Groq-powered assistant for stock and market questions in a responsive research interface.",
+      "Built semantic stock search with MiniLM embeddings and a FAISS index, so users can find U.S. companies by describing them instead of knowing the ticker.",
+      "Brought live prices, charts, financials, and news into one company page using a Next.js frontend, a FastAPI backend, and Finnhub data.",
+      "Integrated a Groq-powered assistant that answers stock and market questions inside the research workflow.",
     ],
     technologies: ["Next.js", "TypeScript", "FastAPI", "Python", "Groq", "Finnhub API", "Tailwind CSS"],
     metric: "Live",
     metricLabel: "Market research",
-    color: "#76c7c0",
+    color: "var(--accent-2)",
     size: "sm",
     image: assetPath("projects/market-dashboard.jpg"),
     link: "https://github.com/YB-Yottabyte/Bourse",
@@ -158,14 +157,14 @@ const PROJECTS: Project[] = [
     description:
       "A traffic-camera computer-vision project that detects vehicles and assigns unclear, low, medium, or high traffic-density states.",
     achievements: [
-      "Fine-tuned a YOLO26n model on a streamed 150-image subset of the BMD-45 Bengaluru mobility dataset.",
-      "Built Python inference that counts vehicles, assigns density states, and exports results to CSV.",
-      "Created a Streamlit upload demo with original and annotated images, detection counts, and density labels.",
+      "Fine-tuned YOLO26n for 80 epochs on 150 Bengaluru traffic images, streaming the subset to avoid downloading the full 45k-image dataset.",
+      "Turned detections into traffic states with Python inference that counts vehicles, labels density, and exports results to CSV.",
+      "Deployed a Streamlit demo where anyone can upload a traffic photo and see annotated vehicles, counts, and density.",
     ],
     technologies: ["Python", "YOLO26n", "OpenCV", "Streamlit", "Hugging Face", "Google Colab"],
     metric: "150",
     metricLabel: "Training images",
-    color: "#c3df6e",
+    color: "var(--accent)",
     size: "sm",
     image: assetPath("projects/BMD-45.jpg"),
     link: "https://github.com/YB-Yottabyte/bmd45-traffic-state-detection",
@@ -179,8 +178,8 @@ const PROJECTS: Project[] = [
     description:
       "A Spring Boot expense and budgeting app with Keycloak-secured REST APIs, exact-precision money handling, and spending analytics.",
     achievements: [
-      "Built 7 REST endpoints secured by Keycloak OAuth2/OIDC (PKCE, 4 permission scopes), deriving data ownership from the JWT subject so users can never access each other's records.",
-      "Stored all money as exact-precision BigDecimal values and added category analytics, rolling averages, forecasting, and anomaly detection.",
+      "Secured 7 REST endpoints with Keycloak OAuth2/OIDC (PKCE, 4 permission scopes), taking data ownership from the login token so users can't access each other's records.",
+      "Kept every amount exact with BigDecimal, and added category analytics, rolling averages, forecasting, and anomaly detection.",
       "Covered user isolation, CSV import, and budget logic with 60 JUnit tests.",
     ],
     technologies: ["Java", "Spring Boot", "Spring Security", "Hibernate", "Keycloak", "JUnit", "Docker"],
@@ -249,7 +248,6 @@ export function ProjectsSection() {
       className={styles.section}
       aria-labelledby="projects-title"
     >
-      <InterfaceGrid variant="projects" />
       <div className={styles.inner}>
         <header className={styles.header}>
           <div>
