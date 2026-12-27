@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, type CSSProperties } from "react";
 import type { IconType } from "react-icons";
-import { InterfaceGrid } from "@/app/_components/effects/interface-grid";
 import {
   SiApachekafka,
   SiCplusplus,
@@ -75,7 +74,7 @@ const SKILL_GROUPS: SkillGroup[] = [
     id: "ai-ml",
     number: "01",
     label: "AI/ML & Analytics",
-    accent: "#76c7c0",
+    accent: "var(--accent-2)",
     featured: true,
     skills: [
       { name: "PyTorch", icon: SiPytorch, color: "#ee4c2c" },
@@ -83,8 +82,8 @@ const SKILL_GROUPS: SkillGroup[] = [
       { name: "Scikit-learn", icon: SiScikitlearn, color: "#f89939" },
       { name: "Pandas", icon: SiPandas, color: "#8a7bd8" },
       { name: "NumPy", icon: SiNumpy, color: "#6486d9" },
-      { name: "RAG", icon: TbDatabaseSearch, color: "#76c7c0" },
-      { name: "AI Agents", icon: TbRobot, color: "#c3df6e" },
+      { name: "RAG", icon: TbDatabaseSearch, color: "var(--accent-2)" },
+      { name: "AI Agents", icon: TbRobot, color: "var(--accent)" },
       { name: "LLM APIs", icon: TbMessageChatbot, color: "#e6b86a" },
       { name: "Power BI", icon: TbChartPie, color: "#f2c811" },
       { name: "Tableau", icon: TbChartBar, color: "#5b8fd9" },
@@ -94,13 +93,13 @@ const SKILL_GROUPS: SkillGroup[] = [
     id: "languages",
     number: "02",
     label: "Languages",
-    accent: "#c3df6e",
+    accent: "var(--accent)",
     skills: [
       { name: "Python", icon: SiPython, color: "#4b8bbe" },
       { name: "JavaScript", icon: SiJavascript, color: "#f7df1e" },
       { name: "TypeScript", icon: SiTypescript, color: "#5b9bd5" },
       { name: "Java", icon: SiOpenjdk, color: "#e76f51" },
-      { name: "SQL", icon: TbDatabase, color: "#c3df6e" },
+      { name: "SQL", icon: TbDatabase, color: "var(--accent)" },
       { name: "C++", icon: SiCplusplus, color: "#659ad2" },
       { name: "Bash", icon: SiGnubash, color: "#8fd46b" },
     ],
@@ -127,13 +126,13 @@ const SKILL_GROUPS: SkillGroup[] = [
     id: "cloud",
     number: "04",
     label: "Cloud & DevOps",
-    accent: "#8ed6cf",
+    accent: "var(--accent-2)",
     skills: [
       { name: "AWS", icon: TbBrandAws, color: "#ff9900" },
       { name: "Docker", icon: SiDocker, color: "#2496ed" },
       { name: "Kubernetes", icon: SiKubernetes, color: "#5b8bea" },
       { name: "GitHub Actions", icon: SiGithubactions, color: "#5c9df5" },
-      { name: "CI/CD", icon: TbInfinity, color: "#c3df6e" },
+      { name: "CI/CD", icon: TbInfinity, color: "var(--accent)" },
       { name: "Azure", icon: TbBrandAzure, color: "#3a96dd" },
       { name: "GCP", icon: SiGooglecloud, color: "#5c94f0" },
       { name: "Git", icon: SiGit, color: "#f05032" },
@@ -145,7 +144,7 @@ const SKILL_GROUPS: SkillGroup[] = [
     id: "data",
     number: "05",
     label: "Databases & Data",
-    accent: "#76c7c0",
+    accent: "var(--accent-2)",
     skills: [
       { name: "PostgreSQL", icon: SiPostgresql, color: "#699eca" },
       { name: "MySQL", icon: SiMysql, color: "#5c91b5" },
@@ -187,7 +186,6 @@ export function SkillsSection() {
       className={styles.section}
       aria-labelledby="skills-title"
     >
-      <InterfaceGrid variant="skills" />
       <div className={styles.inner}>
         <header className={styles.header}>
           <div className={styles.headingGroup}>

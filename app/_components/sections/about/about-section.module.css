@@ -189,7 +189,7 @@
 .imageFrame::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 72%, rgb(5 8 6 / 16%));
+  background: linear-gradient(180deg, transparent 72%, color-mix(in srgb, var(--panel) 16%, transparent));
   pointer-events: none;
   content: "";
 }
@@ -265,7 +265,7 @@
 }
 
 .interests li > span {
-  color: rgb(195 223 110 / 48%);
+  color: color-mix(in srgb, var(--accent) 48%, transparent);
   font-size: 0.54rem;
 }
 
@@ -280,7 +280,7 @@
 .interests li i {
   display: inline-grid;
   place-items: center;
-  color: rgb(243 238 225 / 50%);
+  color: rgb(243 238 225 / 64%);
   font-size: 0.95rem;
   font-style: normal;
   transition: color 0.2s ease, transform 0.2s ease;

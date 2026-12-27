@@ -91,7 +91,7 @@
   border-top: 1px solid rgb(243 238 225 / 11%);
   border-bottom: 1px solid rgb(243 238 225 / 11%);
   list-style: none;
-  scrollbar-color: rgb(195 223 110 / 55%) rgb(243 238 225 / 6%);
+  scrollbar-color: color-mix(in srgb, var(--accent) 55%, transparent) rgb(243 238 225 / 6%);
   scrollbar-width: thin;
 }
 
@@ -111,7 +111,7 @@
 
 .list::-webkit-scrollbar-thumb {
   border-radius: 999px;
-  background: rgb(195 223 110 / 55%);
+  background: color-mix(in srgb, var(--accent) 55%, transparent);
 }
 
 .list::-webkit-scrollbar-thumb:hover {
@@ -146,9 +146,9 @@
 .tag {
   width: fit-content;
   padding: 0.22rem 0.5rem;
-  border: 1px solid rgb(118 199 192 / 28%);
+  border: 1px solid color-mix(in srgb, var(--accent-2) 28%, transparent);
   border-radius: 999px;
-  color: rgb(118 199 192 / 88%);
+  color: color-mix(in srgb, var(--accent-2) 88%, transparent);
   font-size: 0.54rem;
   white-space: nowrap;
 }
@@ -157,13 +157,6 @@
   color: rgb(243 238 225 / 80%);
   font-size: clamp(0.88rem, 0.84rem + 0.16vw, 0.98rem);
   line-height: 1.6;
-}
-
-/* Leave room for the page-outline rail, which shows on wide screens. */
-@media (min-width: 78.001rem) {
-  .feed {
-    padding-right: 4.5rem;
-  }
 }
 
 @media (max-width: 64rem) {

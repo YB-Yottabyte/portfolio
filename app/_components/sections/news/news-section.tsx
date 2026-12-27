@@ -1,6 +1,5 @@
 "use client";
 
-import { InterfaceGrid } from "@/app/_components/effects/interface-grid";
 import styles from "./news-section.module.css";
 
 type NewsItem = {
@@ -91,7 +90,6 @@ const NEWS: NewsItem[] = [
 export function NewsSection() {
   return (
     <section id="news" className={styles.section} aria-labelledby="news-title">
-      <InterfaceGrid variant="news" />
       <div className={styles.inner}>
         <header className={styles.header}>
           <p className={styles.eyebrow}>News · latest updates</p>

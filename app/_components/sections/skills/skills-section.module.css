@@ -80,7 +80,7 @@
   display: flex;
   align-items: baseline;
   gap: 0.45rem;
-  color: rgb(243 238 225 / 60%);
+  color: rgb(243 238 225 / 64%);
   font-family: var(--font-geist-mono), monospace;
   font-size: 0.62rem;
   letter-spacing: 0.1em;
@@ -242,7 +242,7 @@
   align-items: baseline;
   justify-content: flex-end;
   gap: 0.4rem;
-  color: rgb(243 238 225 / 44%);
+  color: rgb(243 238 225 / 64%);
   font-size: 0.52rem;
 }
 

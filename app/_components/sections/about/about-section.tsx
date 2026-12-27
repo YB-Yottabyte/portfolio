@@ -3,7 +3,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { HiArrowUpRight } from "react-icons/hi2";
-import { InterfaceGrid } from "@/app/_components/effects/interface-grid";
 import { assetPath } from "@/app/_lib/asset-path";
 import styles from "./about-section.module.css";
 
@@ -25,7 +24,6 @@ const INTERESTS = [
 export function AboutSection() {
   return (
     <section id="about" className={styles.section} aria-labelledby="about-title">
-      <InterfaceGrid variant="about" />
       <div className={styles.inner}>
         <header className={styles.header}>
           <p className={styles.eyebrow}>About · profile 001</p>

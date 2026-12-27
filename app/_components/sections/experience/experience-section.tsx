@@ -7,7 +7,6 @@ import {
   type ReactNode,
 } from "react";
 import Image from "next/image";
-import { InterfaceGrid } from "@/app/_components/effects/interface-grid";
 import {
   HiArrowUpRight,
   HiMapPin,
@@ -471,7 +470,6 @@ export function ExperienceSection() {
       className={styles.section}
       aria-labelledby="experience-title"
     >
-      <InterfaceGrid variant="experience" />
 
       <div className={styles.inner}>
         <header className={styles.header}>
