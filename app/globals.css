@@ -459,118 +459,158 @@ button {
   }
 }
 
-/* Phones: once the page scrolls, back the floating logo + menu button with a
-   solid, blurred strip so content never shows through or collides with them. */
-@media (max-width: 48rem) {
-  .hero__topbar::before {
-    position: absolute;
-    z-index: -1;
-    inset: calc(-1 * var(--frame)) calc(-1 * var(--frame)) -0.6rem;
-    border-bottom: 1px solid rgb(243 238 225 / 8%);
-    background: color-mix(in srgb, var(--panel) 88%, transparent);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    content: "";
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.25s ease;
-  }
-
-  .hero__topbar[data-docked="true"]::before,
-  .hero__topbar[data-open="true"]::before {
-    opacity: 1;
-  }
-}
-
-.hero__menu-toggle {
-  display: none;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  padding: 0;
-  border: 1px solid var(--panel-border);
-  border-radius: 0.72rem;
-  background: var(--panel-bg);
-  color: var(--cream);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  cursor: pointer;
-}
-
-.hero__menu-icon,
-.hero__menu-icon::before,
-.hero__menu-icon::after {
-  display: block;
-  width: 1.05rem;
-  height: 1.5px;
-  background: var(--cream);
-  transition: transform 0.25s ease, opacity 0.2s ease;
-}
-
-.hero__menu-icon {
-  position: relative;
-}
-
-.hero__menu-icon::before,
-.hero__menu-icon::after {
-  position: absolute;
-  left: 0;
-  content: "";
-}
-
-.hero__menu-icon::before {
-  transform: translateY(-0.32rem);
-}
-
-.hero__menu-icon::after {
-  transform: translateY(0.32rem);
-}
-
-.hero__menu-toggle[aria-expanded="true"] .hero__menu-icon {
-  background: transparent;
-}
-
-.hero__menu-toggle[aria-expanded="true"] .hero__menu-icon::before {
-  transform: rotate(45deg);
-}
-
-.hero__menu-toggle[aria-expanded="true"] .hero__menu-icon::after {
-  transform: rotate(-45deg);
-}
-
+/* Shown on phones and small tablets only; see the responsive block below. */
+.hero__menu-toggle,
 .hero__menu {
   display: none;
-  position: fixed;
-  z-index: 49;
-  top: calc(var(--frame) + var(--topbar-h) - 0.75rem);
-  right: var(--frame);
-  min-width: 11rem;
-  padding: 0.5rem;
-  border: 1px solid var(--panel-border);
-  border-radius: 1rem;
-  background: var(--panel-bg);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
 }
 
-.hero__menu[data-open="true"] {
-  display: grid;
-  animation: hero-rise 0.28s ease both;
+/* Phones: one floating bar with the planet and "Menu", like the desktop menu. */
+@media (max-width: 48rem) {
+  .hero__topbar {
+    padding: 0.35rem 0.4rem 0.35rem 0.75rem;
+    border: 1px solid var(--panel-border);
+    border-radius: 1.1rem;
+    background: color-mix(in srgb, color-mix(in srgb, var(--sky) 60%, var(--panel)) 88%, transparent);
+    box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 22%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    pointer-events: auto;
+  }
+
+  .hero__logo {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+
+  .hero__menu-toggle {
+    display: block;
+    min-width: 4.75rem;
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 0;
+    border-radius: 0.8rem;
+    background: rgb(243 238 225 / 9%);
+    color: var(--cream);
+    font-family: var(--font-grotesk), sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .hero__menu-toggle:focus-visible,
+  .hero__menu a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* The open menu: a solid screen in the season's color, under the bar. */
+  .hero__menu {
+    position: fixed;
+    z-index: 49;
+    inset: 0;
+    display: grid;
+    padding: calc(var(--frame) + var(--topbar-h) + 1.25rem) calc(var(--frame) + 0.75rem)
+      calc(1.5rem + env(safe-area-inset-bottom));
+    grid-template-rows: 1fr auto;
+    gap: 1rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background:
+      radial-gradient(ellipse 110% 60% at 50% 108%, var(--sky-glow) 0%, transparent 100%),
+      linear-gradient(180deg, color-mix(in srgb, var(--sky) 78%, #050607), var(--sky));
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.28s ease,
+      visibility 0s linear 0.28s;
+  }
+
+  .hero__menu[data-open="true"] {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.28s ease;
+  }
+
+  .hero__menu-links {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+  }
+
+  .hero__menu a {
+    color: var(--cream);
+    font-family: var(--font-grotesk), sans-serif;
+    font-weight: 500;
+    text-decoration: none;
+    opacity: 0;
+    transform: translateY(1.1rem);
+  }
+
+  .hero__menu-links a {
+    display: flex;
+    min-height: 44px;
+    padding-block: 0.1em;
+    align-items: center;
+    border-radius: 0.5rem;
+    font-size: clamp(1.6rem, 5.1svh, 2.5rem);
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+  }
+
+  .hero__menu-links a[aria-current] {
+    color: var(--accent);
+  }
+
+  .hero__menu-resume {
+    display: grid;
+    min-height: 3.1rem;
+    place-items: center;
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    font-size: 1rem;
+  }
+
+  /* Links arrive one after another. */
+  .hero__menu[data-open="true"] a {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.4s ease calc(60ms + var(--i) * 32ms),
+      transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) calc(60ms + var(--i) * 32ms);
+  }
+
+  /* Links stop with the section's title just below the floating bar. */
+  #about,
+  #news,
+  #education,
+  #experience,
+  #projects {
+    scroll-margin-top: 104px;
+  }
+
+  #skills {
+    scroll-margin-top: 1rem;
+  }
+
+  /* The page behind stays put while the menu is open. */
+  html:has(.hero__menu[data-open="true"]) {
+    overflow: hidden;
+  }
 }
 
-.hero__menu a {
-  padding: 0.6rem 0.8rem;
-  border-radius: 0.6rem;
-  color: rgb(243 238 225 / 88%);
-  font-family: var(--font-grotesk), sans-serif;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  text-decoration: none;
+/* Small phones held sideways: two columns, so every link fits. */
+@media (max-width: 48rem) and (max-height: 30rem) {
+  .hero__menu-links {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
-.hero__menu a:hover {
-  background: rgb(243 238 225 / 8%);
-  color: var(--cream);
+@media (max-width: 48rem) and (prefers-reduced-motion: reduce) {
+  .hero__menu[data-open="true"] a {
+    transition-delay: 0s;
+  }
 }
 
 /* ---------- coordinate card ---------- */
@@ -789,7 +829,7 @@ button {
 /* ---------- responsive ---------- */
 @media (max-width: 48rem) {
   .hero {
-    --topbar-h: 3.25rem;
+    --topbar-h: 3.5rem;
     padding-bottom: clamp(1.75rem, 6svh, 3rem);
     cursor: default;
   }
@@ -797,10 +837,6 @@ button {
   .hero__nav,
   .hero__cta {
     display: none;
-  }
-
-  .hero__menu-toggle {
-    display: grid;
   }
 
   .hero__title {

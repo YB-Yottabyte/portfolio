@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { assetPath } from "@/app/_lib/asset-path";
 import { LogoButton } from "./logo-mark";
 
@@ -19,10 +19,30 @@ const RESUME_PATH = assetPath(
   "Sai%20Rithwik%20Kukunuri%20Resume.pdf",
 );
 
+/** The section around the middle of the screen, as its "#id" link. */
+function currentSection() {
+  // The short last section never reaches the middle; the page ends first.
+  const page = document.documentElement;
+  if (window.scrollY + window.innerHeight >= page.scrollHeight - 4) {
+    return NAV_LINKS[NAV_LINKS.length - 1].href;
+  }
+
+  const middle = window.innerHeight * 0.45;
+  return (
+    NAV_LINKS.findLast(({ href }) => {
+      const section = document.querySelector(href);
+      return section && section.getBoundingClientRect().top <= middle;
+    })?.href ?? null
+  );
+}
+
 export function ImageRevealHero() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [navDocked, setNavDocked] = useState(false);
+  const [activeLink, setActiveLink] = useState<string | null>(null);
   const heroRef = useRef<HTMLElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     let frameId = 0;
@@ -47,6 +67,39 @@ export function ImageRevealHero() {
       window.removeEventListener("resize", handleScroll);
     };
   }, []);
+
+  // While the phone menu covers the page, Escape closes it and Tab stays inside.
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const handleKey = (event: KeyboardEvent) => {
+      const menu = menuRef.current;
+      const toggle = toggleRef.current;
+      if (!menu || !toggle || toggle.getClientRects().length === 0) return;
+
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        toggle.focus();
+      } else if (event.key === "Tab") {
+        const last = menu.querySelector<HTMLElement>(".hero__menu-resume");
+        if (event.shiftKey && document.activeElement === toggle) {
+          event.preventDefault();
+          last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          toggle.focus();
+        }
+      }
+    };
+
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [menuOpen]);
+
+  const toggleMenu = () => {
+    if (!menuOpen) setActiveLink(currentSection());
+    setMenuOpen(!menuOpen);
+  };
 
   return (
     <section
@@ -82,26 +135,39 @@ export function ImageRevealHero() {
         </a>
 
         <button
+          ref={toggleRef}
           type="button"
           className="hero__menu-toggle"
           aria-expanded={menuOpen}
           aria-controls="hero-menu"
-          onClick={() => setMenuOpen((open) => !open)}
+          onClick={toggleMenu}
         >
-          <span className="sr-only">
-            {menuOpen ? "Close menu" : "Open menu"}
-          </span>
-          <span className="hero__menu-icon" aria-hidden="true" />
+          {menuOpen ? "Close" : "Menu"}
         </button>
       </header>
 
-      <div id="hero-menu" className="hero__menu" data-open={menuOpen}>
-        {NAV_LINKS.map((link) => (
-          <a key={link.label} href={link.href} onClick={() => setMenuOpen(false)}>
-            {link.label}
-          </a>
-        ))}
+      <div
+        ref={menuRef}
+        id="hero-menu"
+        className="hero__menu"
+        data-open={menuOpen}
+      >
+        <nav className="hero__menu-links" aria-label="Menu">
+          {NAV_LINKS.map((link, index) => (
+            <a
+              key={link.label}
+              href={link.href}
+              aria-current={link.href === activeLink ? "location" : undefined}
+              style={{ "--i": index } as CSSProperties}
+              onClick={() => setMenuOpen(false)}
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
         <a
+          className="hero__menu-resume"
+          style={{ "--i": NAV_LINKS.length } as CSSProperties}
           href={RESUME_PATH}
           data-resume-viewer
           target="_blank"
