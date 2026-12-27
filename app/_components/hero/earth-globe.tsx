@@ -10,6 +10,9 @@ const TEAL = [118, 199, 192] as const;
 const rgba = (c: readonly number[], a: number) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 
 const PERSPECTIVE = 3.4;
+/** With perspective, the visible edge sits at this depth and looks this much wider. */
+const HORIZON_Z = -1 / PERSPECTIVE;
+const LIMB_SCALE = PERSPECTIVE / Math.sqrt(PERSPECTIVE ** 2 - 1);
 
 /** Latitude/longitude → unit sphere (north up, longitude 0 facing the viewer). */
 const toSphere = (lat: number, lon: number): Vec => {
@@ -92,8 +95,8 @@ export function EarthGlobe({
       out[3] = s;
     };
 
-    /** 1 on the near side, fading to 0 just past the horizon. */
-    const front = (z: number) => Math.max(0, Math.min(1, 0.05 - z * 1.6));
+    /** 1 on the near side, fading to 0 at the visible edge. */
+    const front = (z: number) => Math.max(0, Math.min(1, (HORIZON_Z - z) / 0.42));
 
     const draw = () => {
       // Clear in CSS pixels: the context is scaled by the pixel ratio, so
@@ -107,17 +110,18 @@ export function EarthGlobe({
       LAND.forEach((p, i) => project(p, land[i], ay, ax));
 
       const c = size / 2;
-      const r = size * 0.42;
+      // The outline follows the perspective edge, so no land pokes out past it.
+      const r = size * 0.42 * LIMB_SCALE;
 
-      // Atmosphere: a soft glow around the rim plus a faint body fill.
-      const halo = ctx.createRadialGradient(c, c, r * 0.9, c, c, r * 1.25);
+      // Atmosphere: a soft glow around the rim plus a solid body that hides the stars behind it.
+      const halo = ctx.createRadialGradient(c, c, r * 0.9, c, c, size / 2);
       halo.addColorStop(0, rgba(TEAL, 0.12));
       halo.addColorStop(1, rgba(TEAL, 0));
       ctx.fillStyle = halo;
       ctx.fillRect(0, 0, size, size);
       const body = ctx.createRadialGradient(c - r * 0.35, c - r * 0.35, r * 0.1, c, c, r);
-      body.addColorStop(0, "rgba(30,38,36,0.55)");
-      body.addColorStop(1, "rgba(8,11,11,0.75)");
+      body.addColorStop(0, "rgb(21,27,25)");
+      body.addColorStop(1, "rgb(7,10,10)");
       ctx.fillStyle = body;
       ctx.beginPath();
       ctx.arc(c, c, r, 0, Math.PI * 2);
@@ -161,7 +165,9 @@ export function EarthGlobe({
         ctx.shadowColor = "rgba(0,0,0,0.9)";
         ctx.shadowBlur = 6;
         ctx.fillStyle = rgba([243, 238, 225], hf);
-        ctx.fillText(HOME.label, home[0] + 12, home[1] - 12);
+        // Slide the label back near the right edge so it is never cut off.
+        const labelX = Math.min(home[0] + 12, boxWidth - ctx.measureText(HOME.label).width - 6);
+        ctx.fillText(HOME.label, labelX, home[1] - 18);
         ctx.shadowBlur = 0;
       }
     };

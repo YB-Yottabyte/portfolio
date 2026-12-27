@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { assetPath } from "@/app/_lib/asset-path";
-import { SpaceBackground } from "./space-background";
-import { EarthGlobe } from "./earth-globe";
+import { LogoButton } from "./logo-mark";
 
 const NAV_LINKS = [
   { label: "About", href: "#about" },
@@ -12,6 +11,7 @@ const NAV_LINKS = [
   { label: "Skills", href: "#skills" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
+  { label: "Photos", href: "#photos" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -55,27 +55,15 @@ export function ImageRevealHero() {
       className="hero"
       aria-labelledby="intro-title"
     >
-      <div className="hero__media" aria-hidden="true">
-        <SpaceBackground className="hero__network" />
-        <div className="hero__tint" />
-        <div className="hero__dither" />
-        <div className="hero__shade" />
-        <EarthGlobe className="hero__globe" />
-      </div>
-
       <header
         className="hero__topbar"
         data-open={menuOpen}
         data-docked={navDocked}
       >
-        <a className="hero__logo" href="#main-content" aria-label="Home">
-          SR
-        </a>
+        <LogoButton className="hero__logo" />
 
         <nav className="hero__nav" aria-label="Primary">
-          <a className="hero__nav-logo" href="#hero" aria-label="Back to top">
-            SR
-          </a>
+          <LogoButton className="hero__nav-logo" />
           {NAV_LINKS.map((link) => (
             <a key={link.label} href={link.href}>
               {link.label}
@@ -130,16 +118,14 @@ export function ImageRevealHero() {
             <span className="hero__status-dot" aria-hidden="true" />
             Incoming Intern · onsemi · Spring 2027
           </a>
-          <p className="eyebrow">
-            Machine Learning · Data Engineering · Cloud
-          </p>
           <h1 id="intro-title" className="hero__title">
-            Sai Rithwik
-            <span>Kukunuri</span>
+            <span className="sr-only">Sai Rithwik Kukunuri. </span>
+            I build intelligent <br />
+            systems, <em>end to end.</em>
           </h1>
           <p className="hero__meta">
-            Building AI agents, workflow automation, and full-stack software
-            that teams can trust.
+            Software and AI engineer working across automation, data
+            engineering, backend, and frontend.
           </p>
           <p className="hero__open">
             <span className="hero__open-label">Open to</span>{" "}
@@ -151,11 +137,6 @@ export function ImageRevealHero() {
           </p>
         </div>
       </div>
-
-      <a className="hero__scroll-cue" href="#about">
-        <span>Scroll to explore</span>
-        <i aria-hidden="true" />
-      </a>
     </section>
   );
 }
