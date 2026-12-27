@@ -58,3 +58,26 @@
     transform: none;
   }
 }
+
+/* Phones and upright tablets: bigger icons, three then two, close to the photos. */
+@media (max-width: 900px) and (orientation: portrait) {
+  .section {
+    min-height: 0;
+    padding-block: 2.75rem calc(3.25rem + env(safe-area-inset-bottom));
+  }
+
+  .links {
+    max-width: 24rem;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .link {
+    width: 6rem;
+  }
+
+  .link svg {
+    width: 3.4rem;
+    height: 3.4rem;
+  }
+}
