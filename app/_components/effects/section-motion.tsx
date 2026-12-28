@@ -6,6 +6,7 @@ const SECTION_IDS = [
   "about",
   "news",
   "education",
+  "certifications",
   "experience",
   "projects",
   "contact",

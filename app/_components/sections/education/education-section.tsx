@@ -1,7 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { assetPath } from "@/app/_lib/asset-path";
-import { Certifications } from "./certifications";
 import styles from "./education-section.module.css";
 
 /** Highlighted courses (strongest first). */
@@ -123,8 +122,6 @@ export function EducationSection() {
             </div>
           </article>
         </div>
-
-        <Certifications />
       </div>
     </section>
   );

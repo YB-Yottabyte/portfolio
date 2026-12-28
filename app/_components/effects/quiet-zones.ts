@@ -7,7 +7,7 @@ const MARGIN = 144;
 
 // The photo ring is left out: its photos cover the sky by themselves, and the
 // ones behind the viewer are invisible but enormous.
-const CARDS = "main article, main figure:not(#photos *), main section section, main button, #contact a, #skills li";
+const CARDS = "main article, main figure:not(#photos *), main section section, main button, #contact a, #skills li, #certifications li";
 
 /**
  * A coarse map of where the page has words or cards. Background effects ask it

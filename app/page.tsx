@@ -5,6 +5,7 @@ import { Snowball } from "@/app/_components/effects/snowball";
 import { ResumeViewer } from "@/app/_components/resume/resume-viewer";
 import { ImageRevealHero } from "@/app/_components/hero/image-reveal-hero";
 import { AboutSection } from "@/app/_components/sections/about/about-section";
+import { CertificationsSection } from "@/app/_components/sections/certifications/certifications-section";
 import { ContactSection } from "@/app/_components/sections/contact/contact-section";
 import { NewsSection } from "@/app/_components/sections/news/news-section";
 import { EducationSection } from "@/app/_components/sections/education/education-section";
@@ -22,6 +23,7 @@ export default function Home() {
         <AboutSection />
         <NewsSection />
         <EducationSection />
+        <CertificationsSection />
         <SkillsSection />
         <ExperienceSection />
         <ProjectsSection />
