@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sai Rithwik Kukunuri — Portfolio
 
-## Getting Started
+My personal portfolio: education, certifications, skills, experience, projects, and photos on one page.
 
-First, run the development server:
+**Live site:** [sairithwik-kukunuri.vercel.app](https://sairithwik-kukunuri.vercel.app/)
+
+[![Home page of the portfolio, with the headline "I build intelligent systems, end to end."](docs/preview.jpg)](https://sairithwik-kukunuri.vercel.app/)
+
+## Highlights
+
+- **Seasonal themes.** Colors and background effects follow the time of year: snow, blossoms, summer, and autumn leaves. Clicking the planet logo moves to the next season.
+- **Photo ring.** Two curved rows of photos that turn when you drag, swipe, or use the arrow keys.
+- **Skills and certifications.** Skills are grouped by area, and earned AWS badges link to their Credly records.
+- **Built for every screen.** Full menu on laptops, and a full-screen menu on phones and tablets.
+- **Accessible.** Keyboard navigation, screen reader labels, and support for reduced motion.
+
+## Built with
+
+Next.js 16, React 19, TypeScript, and Tailwind CSS 4 with CSS Modules. Background effects are drawn on canvas. The site is exported as static files.
+
+## Run it locally
+
+Requires Node.js 22 and pnpm 10.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [localhost:3000](http://localhost:3000). Add `?season=spring`, `summer`, `autumn`, or `winter` to the address to preview a season.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Check the code and create a production build:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm lint
+pnpm build
+```
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+- `app/page.tsx`: the order of the sections
+- `app/_components/sections`: one folder per section
+- `app/_components/effects`: seasons, stars, snowball, and cursor trail
+- `app/_components/hero`: the intro and the menu
+- `app/globals.css`: season colors and shared styles
+- `public`: photos, logos, and résumé
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Every push to `main` is linted, type checked, built, and published to GitHub Pages by GitHub Actions. Vercel hosts the main site from the same branch.
 
-## Deploy on Vercel
+## Contact
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[LinkedIn](https://www.linkedin.com/in/rithwik0801) · [GitHub](https://github.com/YB-Yottabyte) · [Email](mailto:sairithwik0108@gmail.com)
