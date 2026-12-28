@@ -4,13 +4,13 @@
 @property --sky {
   syntax: "<color>";
   inherits: true;
-  initial-value: #10203f;
+  initial-value: #1f1b28;
 }
 
 @property --sky-glow {
   syntax: "<color>";
   inherits: true;
-  initial-value: #2b4a80;
+  initial-value: #2c2539;
 }
 
 @property --accent {
@@ -27,8 +27,8 @@
 
 /* data-season is set in layout.tsx before the page first shows (winter if not). */
 :root {
-  --sky: #10203f;
-  --sky-glow: #2b4a80;
+  --sky: #1f1b28;
+  --sky-glow: #2c2539;
   --accent: #a9d4f7;
   --accent-2: #93b7ee;
   /* Cards and menus: a darker shade of the season's sky. */
