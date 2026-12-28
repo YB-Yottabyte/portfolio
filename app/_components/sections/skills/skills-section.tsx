@@ -61,10 +61,7 @@ type Skill = {
 
 type SkillGroup = {
   id: string;
-  number: string;
   label: string;
-  accent: string;
-  featured?: boolean;
   skills: Skill[];
 };
 
@@ -72,10 +69,7 @@ type SkillGroup = {
 const SKILL_GROUPS: SkillGroup[] = [
   {
     id: "ai-ml",
-    number: "01",
     label: "AI/ML & Analytics",
-    accent: "var(--accent-2)",
-    featured: true,
     skills: [
       { name: "PyTorch", icon: SiPytorch, color: "#ee4c2c" },
       { name: "TensorFlow", icon: SiTensorflow, color: "#ff9e0f" },
@@ -91,9 +85,7 @@ const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     id: "languages",
-    number: "02",
     label: "Languages",
-    accent: "var(--accent)",
     skills: [
       { name: "Python", icon: SiPython, color: "#4b8bbe" },
       { name: "JavaScript", icon: SiJavascript, color: "#f7df1e" },
@@ -106,9 +98,7 @@ const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     id: "frameworks",
-    number: "03",
     label: "Frameworks & Testing",
-    accent: "#e6b86a",
     skills: [
       { name: "React", icon: SiReact, color: "#61dafb" },
       { name: "Next.js", icon: SiNextdotjs, color: "#f3eee1" },
@@ -124,9 +114,7 @@ const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     id: "cloud",
-    number: "04",
     label: "Cloud & DevOps",
-    accent: "var(--accent-2)",
     skills: [
       { name: "AWS", icon: TbBrandAws, color: "#ff9900" },
       { name: "Docker", icon: SiDocker, color: "#2496ed" },
@@ -142,9 +130,7 @@ const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     id: "data",
-    number: "05",
     label: "Databases & Data",
-    accent: "var(--accent-2)",
     skills: [
       { name: "PostgreSQL", icon: SiPostgresql, color: "#699eca" },
       { name: "MySQL", icon: SiMysql, color: "#5c91b5" },
@@ -158,97 +144,60 @@ const SKILL_GROUPS: SkillGroup[] = [
   },
 ];
 
-const TOTAL_SKILLS = SKILL_GROUPS.reduce(
-  (total, group) => total + group.skills.length,
-  0,
-);
-
 export function SkillsSection() {
-  const sectionRef = useRef<HTMLElement>(null);
+  const rowsRef = useRef<HTMLDivElement>(null);
 
+  // Each row's logos fade in one after another the first time it is reached.
   useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
+    const rows = rowsRef.current;
+    if (!rows) return;
 
     const observer = new IntersectionObserver(
-      ([entry]) => section.toggleAttribute("data-visible", entry.isIntersecting),
-      { threshold: 0.1 },
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.toggleAttribute("data-visible", true);
+          observer.unobserve(entry.target);
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px" },
     );
 
-    observer.observe(section);
+    for (const row of rows.children) observer.observe(row);
     return () => observer.disconnect();
   }, []);
 
   return (
-    <section
-      ref={sectionRef}
-      id="skills"
-      className={styles.section}
-      aria-labelledby="skills-title"
-    >
+    <section id="skills" className={styles.section} aria-labelledby="skills-title">
       <div className={styles.inner}>
         <header className={styles.header}>
           <div className={styles.headingGroup}>
             <p>Technical toolkit</p>
             <h2 id="skills-title">Skills</h2>
           </div>
-          <div className={styles.headerAside}>
-            <p className={styles.headerDescription}>
-              A focused toolkit spanning intelligent systems, software
-              engineering, data platforms, and interface design.
-            </p>
-            <div className={styles.headerStats} aria-label="Skills summary">
-              <span>
-                <strong>{String(SKILL_GROUPS.length).padStart(2, "0")}</strong>
-                disciplines
-              </span>
-              <span>
-                <strong>{String(TOTAL_SKILLS).padStart(2, "0")}</strong>
-                tools
-              </span>
-            </div>
-          </div>
+          <p className={styles.headerDescription}>
+            A focused toolkit spanning intelligent systems, software
+            engineering, data platforms, and interface design.
+          </p>
         </header>
 
-        <div className={styles.skillsPanel}>
-          <div className={styles.panelLead}>
-            <p>Capabilities · {String(SKILL_GROUPS.length).padStart(2, "0")} disciplines</p>
-          </div>
-
-          <div className={styles.skillsGrid}>
-            {SKILL_GROUPS.map((group) => (
-              <article
-                key={group.id}
-                className={`${styles.skillCard} ${group.featured ? styles.featuredCard : ""}`}
-                style={{ "--group-accent": group.accent } as CSSProperties}
-              >
-                <div className={styles.cardHeader}>
-                  <span>{group.number}</span>
-                  <div>
-                    <p>{group.featured ? "Primary focus" : "Skill cluster"}</p>
-                    <h3>{group.label}</h3>
-                  </div>
-                </div>
-
-                <ul className={styles.skillList}>
-                  {group.skills.map((skill) => {
-                    const Icon = skill.icon;
-                    return (
-                      <li key={skill.name}>
-                        <Icon style={{ color: skill.color }} aria-hidden="true" />
-                        <span>{skill.name}</span>
-                      </li>
-                    );
-                  })}
-                </ul>
-
-                <div className={styles.cardFooter}>
-                  <strong>{String(group.skills.length).padStart(2, "0")}</strong>
-                  <span>tools</span>
-                </div>
-              </article>
-            ))}
-          </div>
+        <div ref={rowsRef}>
+          {SKILL_GROUPS.map((group) => (
+            <div key={group.id} className={styles.row}>
+              <h3>{group.label}</h3>
+              <ul>
+                {group.skills.map((skill, index) => {
+                  const Icon = skill.icon;
+                  return (
+                    <li key={skill.name} style={{ "--i": index } as CSSProperties}>
+                      <Icon style={{ color: skill.color }} aria-hidden="true" />
+                      <span>{skill.name}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
     </section>
