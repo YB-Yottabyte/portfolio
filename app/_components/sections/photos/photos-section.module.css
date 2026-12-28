@@ -33,14 +33,20 @@
 }
 
 /*
- * The camera stands near the back of the ring, so about eight photos per row
- * curve across the screen. --u is one design pixel at a 1280px-wide screen.
+ * The camera stands near the back of the ring, so about seven photos per row
+ * curve across the screen. --u is one design pixel. Photos grow with the
+ * screen's width until the ring fills the height between the menu and the
+ * credit line.
  */
 .viewport {
-  --u: clamp(0.72px, 0.078125vw, 1.5px);
+  --u: clamp(
+    0.72px,
+    max(0.078125vw, min(0.095vw, (100svh - 8.5rem) / 480)),
+    2.1px
+  );
 
   position: relative;
-  height: calc(548 * var(--u));
+  height: calc(480 * var(--u));
   overflow: hidden;
   cursor: grab;
   touch-action: pan-y;
